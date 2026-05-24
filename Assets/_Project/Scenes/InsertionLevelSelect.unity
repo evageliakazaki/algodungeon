@@ -4203,7 +4203,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1281186226}
-  - component: {fileID: 1281186225}
+  - component: {fileID: 1281186227}
   m_Layer: 0
   m_Name: InsertionLevelSelectManager
   m_TagString: Untagged
@@ -4211,31 +4211,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1281186225
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1281186224}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 264b16964e8df9a42b8984e7f720a5de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InsertionLevelSelectSceneController
-  tutorialButton: {fileID: 1189401742}
-  level1Button: {fileID: 1112534313}
-  level2Button: {fileID: 1523701298}
-  level3Button: {fileID: 787035473}
-  level4Button: {fileID: 350797411}
-  level2LockOverlay: {fileID: 2137882176}
-  level3LockOverlay: {fileID: 1841318764}
-  level4LockOverlay: {fileID: 2042410624}
-  tutorialSceneName: Insertion_Tutorial
-  level1SceneName: Insertion_Level_01
-  level2SceneName: Insertion_Level_02
-  level3SceneName: Insertion_Level_03
-  level4SceneName: Insertion_Level_04
 --- !u!4 &1281186226
 Transform:
   m_ObjectHideFlags: 0
@@ -4251,6 +4226,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1281186227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281186224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d8461252984d1b468853270fcf4b7fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.InsertionLevelSelectController
+  algorithmSelectScene: AlgorithmSelect
+  tutorialCard: {fileID: 1189401747}
+  level1Card: {fileID: 1112534318}
+  level2Card: {fileID: 1523701303}
+  level3Card: {fileID: 787035478}
+  level4Card: {fileID: 350797416}
 --- !u!1 &1298756468
 GameObject:
   m_ObjectHideFlags: 0

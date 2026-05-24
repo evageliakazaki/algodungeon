@@ -933,8 +933,8 @@ MonoBehaviour:
   resultButtonText: {fileID: 1771341345}
   mainMenuButton: {fileID: 0}
   mainMenuButtonText: {fileID: 0}
-  firstSelectionLevelName: Selection_Level_01
   mainMenuSceneName: MainMenu
+  algorithmSelectSceneName: AlgorithmSelect
 --- !u!114 &647063433
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1091,7 +1091,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &788205766
 RectTransform:
   m_ObjectHideFlags: 0

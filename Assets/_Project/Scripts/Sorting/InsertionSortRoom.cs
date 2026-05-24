@@ -5,19 +5,17 @@ namespace AlgoDungeon.Sorting
 {
     public class InsertionSortRoom : SortingRoomBase
     {
+        [Header("Insertion Sort Settings")]
         [SerializeField] private float swapAnimationDuration = 0.3f;
         [SerializeField] private int maxWrongMoves = 3;
-
-        [Header("Level Progress")]
-        [SerializeField] private int currentLevelNumber = 1;
 
         private int sortedBoundary = 1;
         private MonsterTile activeKey;
         private int keyCurrentIndex;
 
-        private int wrongMoves = 0;
-        private bool isBusy = false;
-        private bool roomEnded = false;
+        private int wrongMoves;
+        private bool isBusy;
+        private bool roomEnded;
 
         public override void Initialize(ArrayManager manager)
         {
@@ -43,33 +41,33 @@ namespace AlgoDungeon.Sorting
                 return;
             }
 
+            ResetStates();
+
             if (arrayManager.IsSorted())
             {
                 CompleteRoom();
                 return;
             }
 
-            arrayManager.Tiles[0].SetState(TileState.Sorted);
+            // Στο Insertion Sort το πρώτο στοιχείο θεωρείται ήδη ταξινομημένο.
+            MarkSortedPrefix();
 
-            Debug.Log("Insertion Sort ξεκίνησε. Πρώτα επίλεξε το tile στη θέση 1.");
+            Debug.Log("Insertion Sort ξεκίνησε. Επίλεξε το πρώτο unsorted tile.");
         }
 
         public override void HandleTileInteraction(MonsterTile tile)
         {
-            if (roomEnded)
+            if (roomEnded || isBusy)
                 return;
 
-            if (isBusy)
-                return;
-
-            if (tile == null)
-                return;
-
-            if (arrayManager == null)
+            if (tile == null || arrayManager == null || arrayManager.Tiles == null)
                 return;
 
             if (arrayManager.IsSorted())
+            {
+                CompleteRoom();
                 return;
+            }
 
             if (activeKey == null)
             {
@@ -95,15 +93,16 @@ namespace AlgoDungeon.Sorting
                 tile.SetState(TileState.Comparing);
 
                 RegisterWrongMove(
-                    $"Λάθος επιλογή! Πρέπει πρώτα να επιλέξεις τη θέση {sortedBoundary}."
+                    $"Λάθος επιλογή! Πρέπει πρώτα να επιλέξεις το tile στη θέση {sortedBoundary}."
                 );
 
-                Invoke(nameof(ResetStates), 0.4f);
+                isBusy = true;
+                Invoke(nameof(AfterWrongMove), 0.4f);
                 return;
             }
 
             activeKey = tile;
-            keyCurrentIndex = sortedBoundary;
+            keyCurrentIndex = tile.CurrentIndex;
 
             activeKey.SetState(TileState.Selected);
 
@@ -112,6 +111,11 @@ namespace AlgoDungeon.Sorting
 
         private void TryCompareWithLeftNeighbor(MonsterTile tile)
         {
+            if (activeKey == null)
+                return;
+
+            keyCurrentIndex = activeKey.CurrentIndex;
+
             int leftIndex = keyCurrentIndex - 1;
 
             if (leftIndex < 0)
@@ -127,41 +131,46 @@ namespace AlgoDungeon.Sorting
                 GameEvents.TilesCompared(keyCurrentIndex, tile.CurrentIndex);
 
                 tile.SetState(TileState.Comparing);
+                activeKey.SetState(TileState.Selected);
 
                 RegisterWrongMove(
                     "Λάθος επιλογή! Πρέπει να επιλέξεις τον αριστερό γείτονα του key."
                 );
 
-                Invoke(nameof(ResetStates), 0.4f);
+                isBusy = true;
+                Invoke(nameof(AfterWrongMove), 0.4f);
                 return;
             }
 
             GameEvents.TilesCompared(keyCurrentIndex, leftIndex);
 
-            MonsterTile currentKeyTile = arrayManager.Tiles[keyCurrentIndex];
-
-            currentKeyTile.SetState(TileState.Comparing);
+            activeKey.SetState(TileState.Comparing);
             leftTile.SetState(TileState.Comparing);
 
-            if (currentKeyTile.Value < leftTile.Value)
+            if (activeKey.Value < leftTile.Value)
             {
                 SwapKeyLeft(leftIndex);
             }
             else
             {
-                Debug.Log("Το key είναι στη σωστή θέση.");
+                Debug.Log("Το key είναι στη σωστή θέση. Το pass ολοκληρώνεται.");
+
+                isBusy = true;
                 Invoke(nameof(FinishPass), 0.4f);
             }
         }
 
         private void SwapKeyLeft(int leftIndex)
         {
-            if (roomEnded)
+            if (roomEnded || activeKey == null)
                 return;
 
             isBusy = true;
 
-            arrayManager.SwapTiles(leftIndex, keyCurrentIndex);
+            int currentIndex = activeKey.CurrentIndex;
+
+            arrayManager.SwapTiles(leftIndex, currentIndex);
+
             keyCurrentIndex = leftIndex;
 
             Debug.Log("Σωστό swap. Το key μετακινήθηκε αριστερά.");
@@ -171,21 +180,26 @@ namespace AlgoDungeon.Sorting
 
         private void AfterSwap()
         {
-            isBusy = false;
-
             if (roomEnded)
                 return;
 
-            if (arrayManager != null && arrayManager.IsSorted())
+            isBusy = false;
+
+            if (arrayManager == null || activeKey == null)
+                return;
+
+            keyCurrentIndex = activeKey.CurrentIndex;
+
+            if (arrayManager.IsSorted())
             {
                 CompleteRoom();
                 return;
             }
 
             ResetStates();
+            MarkSortedPrefix();
 
-            if (activeKey != null)
-                activeKey.SetState(TileState.Selected);
+            activeKey.SetState(TileState.Selected);
 
             if (keyCurrentIndex <= 0)
             {
@@ -193,7 +207,7 @@ namespace AlgoDungeon.Sorting
             }
             else
             {
-                Debug.Log("Συνέχισε με τον επόμενο αριστερό γείτονα.");
+                Debug.Log("Συνέχισε: επίλεξε ξανά τον αριστερό γείτονα του key.");
             }
         }
 
@@ -207,22 +221,12 @@ namespace AlgoDungeon.Sorting
             if (arrayManager == null || arrayManager.Tiles == null)
                 return;
 
-            int maxIndexToMark = Mathf.Min(sortedBoundary, arrayManager.Tiles.Count - 1);
-
-            for (int i = 0; i <= maxIndexToMark; i++)
-            {
-                arrayManager.Tiles[i].SetState(TileState.Sorted);
-            }
-
             activeKey = null;
+
             sortedBoundary++;
 
             ResetStates();
-
-            for (int i = 0; i < sortedBoundary && i < arrayManager.Tiles.Count; i++)
-            {
-                arrayManager.Tiles[i].SetState(TileState.Sorted);
-            }
+            MarkSortedPrefix();
 
             if (arrayManager.IsSorted())
             {
@@ -236,7 +240,7 @@ namespace AlgoDungeon.Sorting
                 return;
             }
 
-            Debug.Log($"Pass τέλος. Τώρα επίλεξε τη θέση {sortedBoundary}.");
+            Debug.Log($"Pass τέλος. Τώρα επίλεξε το tile στη θέση {sortedBoundary}.");
         }
 
         private void RegisterWrongMove(string message)
@@ -251,10 +255,26 @@ namespace AlgoDungeon.Sorting
                 activeKey = null;
                 isBusy = false;
 
+                ResetStates();
+
                 Debug.Log("Game Over! Έκανες 3 λάθη.");
 
                 GameEvents.RoomCompleted(0);
             }
+        }
+
+        private void AfterWrongMove()
+        {
+            if (roomEnded)
+                return;
+
+            isBusy = false;
+
+            ResetStates();
+            MarkSortedPrefix();
+
+            if (activeKey != null)
+                activeKey.SetState(TileState.Selected);
         }
 
         private void CompleteRoom()
@@ -268,15 +288,13 @@ namespace AlgoDungeon.Sorting
 
             if (arrayManager != null && arrayManager.Tiles != null)
             {
-                for (int i = 0; i < arrayManager.Tiles.Count; i++)
+                foreach (MonsterTile tile in arrayManager.Tiles)
                 {
-                    arrayManager.Tiles[i].SetState(TileState.Sorted);
+                    tile.SetState(TileState.Sorted);
                 }
             }
 
             Debug.Log("Insertion Sort ολοκληρώθηκε.");
-
-            global::InsertionLevelSelectSceneController.UnlockNextLevel(currentLevelNumber);
 
             CheckCompletion();
         }
@@ -286,10 +304,22 @@ namespace AlgoDungeon.Sorting
             if (arrayManager == null || arrayManager.Tiles == null)
                 return;
 
-            foreach (var t in arrayManager.Tiles)
+            foreach (MonsterTile tile in arrayManager.Tiles)
             {
-                if (t.GetState() != TileState.Sorted)
-                    t.SetState(TileState.Idle);
+                tile.SetState(TileState.Idle);
+            }
+        }
+
+        private void MarkSortedPrefix()
+        {
+            if (arrayManager == null || arrayManager.Tiles == null)
+                return;
+
+            int lastSortedIndex = Mathf.Min(sortedBoundary - 1, arrayManager.Tiles.Count - 1);
+
+            for (int i = 0; i <= lastSortedIndex; i++)
+            {
+                arrayManager.Tiles[i].SetState(TileState.Sorted);
             }
         }
 

@@ -9,7 +9,6 @@ public class PlayerInteractor : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            Debug.Log("ΠΑΤΗΘΗΚΕ ΤΟ E");
             TryInteract();
         }
     }
@@ -18,15 +17,11 @@ public class PlayerInteractor : MonoBehaviour
     {
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, interactRange);
 
-        Debug.Log("Βρέθηκαν colliders: " + hits.Length);
-
         MonsterTile closestTile = null;
         float closestDistance = Mathf.Infinity;
 
         foreach (Collider2D hit in hits)
         {
-            Debug.Log("Collider: " + hit.name);
-
             MonsterTile tile = hit.GetComponent<MonsterTile>();
 
             if (tile == null)
@@ -42,12 +37,8 @@ public class PlayerInteractor : MonoBehaviour
         }
 
         if (closestTile == null)
-        {
-            Debug.Log("Δεν βρέθηκε MonsterTile κοντά.");
             return;
-        }
 
-        Debug.Log("Interact με MonsterTile value: " + closestTile.Value);
         closestTile.OnInteract();
     }
 

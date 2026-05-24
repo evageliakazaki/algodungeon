@@ -20,13 +20,14 @@ namespace AlgoDungeon.Sorting
 
         private void Start()
         {
-            Debug.Log(
-                $"SCENE USES LEVEL DATA: {levelData.name} | ARRAY LENGTH: {levelData.inputArray.Length}"
-            );
-
             SpawnTiles();
+
             sortingRoom?.Initialize(this);
-            GameEvents.AlgorithmStarted(levelData.algorithm.ToString());
+
+            if (levelData != null)
+            {
+                GameEvents.AlgorithmStarted(levelData.algorithm.ToString());
+            }
         }
 
         private void SpawnTiles()
@@ -51,40 +52,35 @@ namespace AlgoDungeon.Sorting
                 return;
             }
 
-            // Καθαρίζει όσα tiles υπάρχουν ήδη μέσα στο TilesParent.
-            for (int i = tilesParent.childCount - 1; i >= 0; i--)
-            {
-                Destroy(tilesParent.GetChild(i).gameObject);
-            }
+            ClearExistingTiles();
 
             int count = levelData.inputArray.Length;
             float spacing = levelData.tileSpacing;
 
-            // Αυτό κεντράρει αυτόματα το array γύρω από το Tile Start Position X.
             float totalWidth = (count - 1) * spacing;
             float startX = levelData.tileStartPosition.x - totalWidth / 2f;
             float y = levelData.tileStartPosition.y;
 
-            Debug.Log($"Spawning {count} tiles from {levelData.name}");
-
             for (int i = 0; i < count; i++)
             {
-                Vector3 pos = new Vector3(
+                Vector3 position = new Vector3(
                     startX + i * spacing,
                     y,
-                    0);
+                    0f
+                );
 
                 GameObject obj = Instantiate(
                     monsterTilePrefab,
-                    pos,
+                    position,
                     Quaternion.identity,
-                    tilesParent);
+                    tilesParent
+                );
 
                 MonsterTile tile = obj.GetComponent<MonsterTile>();
 
                 if (tile == null)
                 {
-                    Debug.LogError("ArrayManager: Το prefab δεν έχει MonsterTile component.");
+                    Debug.LogError("ArrayManager: Το Monster Tile Prefab δεν έχει MonsterTile component.");
                     continue;
                 }
 
@@ -93,9 +89,16 @@ namespace AlgoDungeon.Sorting
             }
         }
 
+        private void ClearExistingTiles()
+        {
+            for (int i = tilesParent.childCount - 1; i >= 0; i--)
+            {
+                Destroy(tilesParent.GetChild(i).gameObject);
+            }
+        }
+
         public void OnTileInteracted(MonsterTile tile)
         {
-            Debug.Log("ArrayManager πήρε tile: " + tile.Value);
             sortingRoom?.HandleTileInteraction(tile);
         }
 
@@ -104,14 +107,17 @@ namespace AlgoDungeon.Sorting
             if (indexA == indexB)
                 return;
 
+            if (!IsValidIndex(indexA) || !IsValidIndex(indexB))
+                return;
+
             MonsterTile tileA = Tiles[indexA];
             MonsterTile tileB = Tiles[indexB];
 
-            Vector3 posA = tileA.transform.position;
-            Vector3 posB = tileB.transform.position;
+            Vector3 positionA = tileA.transform.position;
+            Vector3 positionB = tileB.transform.position;
 
-            StartCoroutine(tileA.MoveTo(posB, 0.3f));
-            StartCoroutine(tileB.MoveTo(posA, 0.3f));
+            StartCoroutine(tileA.MoveTo(positionB, 0.3f));
+            StartCoroutine(tileB.MoveTo(positionA, 0.3f));
 
             tileA.CurrentIndex = indexB;
             tileB.CurrentIndex = indexA;
@@ -131,6 +137,11 @@ namespace AlgoDungeon.Sorting
             }
 
             return true;
+        }
+
+        private bool IsValidIndex(int index)
+        {
+            return index >= 0 && index < Tiles.Count;
         }
     }
 }

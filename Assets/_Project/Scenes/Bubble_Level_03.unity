@@ -1514,7 +1514,7 @@ GameObject:
   - component: {fileID: 1121665065}
   - component: {fileID: 1121665066}
   m_Layer: 0
-  m_Name: BubbleShortRoom
+  m_Name: BubbleSortRoom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

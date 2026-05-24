@@ -14,7 +14,7 @@ namespace AlgoDungeon.Core
                 return;
 
             if (stars <= 0)
-                stars = 1;
+                return;
 
             int previousStars = GetStars(levelName);
 

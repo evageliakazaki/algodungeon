@@ -16,9 +16,9 @@ MonoBehaviour:
   levelNumber: 2
   algorithm: 2
   inputArray: 040000000200000005000000010000000600000003000000
-  startPosition: {x: 0, y: 0}
-  tileStartPosition: {x: -3, y: 0}
-  tileSpacing: 1.5
+  startPosition: {x: -2.4, y: 0}
+  tileStartPosition: {x: 0, y: 1.2}
+  tileSpacing: 1.15
   tutorialText: 
   pseudocodeText: 
   threeStarsMaxMoves: 0

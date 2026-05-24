@@ -22,7 +22,10 @@ namespace AlgoDungeon.Sorting
                 return;
 
             if (arrayManager.IsSorted())
+            {
+                CheckCompletion();
                 return;
+            }                
 
             if (firstSelected == null)
             {
