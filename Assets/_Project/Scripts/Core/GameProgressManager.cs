@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace AlgoDungeon.Core
 {
@@ -11,8 +10,11 @@ namespace AlgoDungeon.Core
 
         public static void CompleteLevel(string levelName, int stars)
         {
-            if (stars <= 0)
+            if (string.IsNullOrWhiteSpace(levelName))
                 return;
+
+            if (stars <= 0)
+                stars = 1;
 
             int previousStars = GetStars(levelName);
 
@@ -23,7 +25,7 @@ namespace AlgoDungeon.Core
 
             PlayerPrefs.SetInt(CompletedKeyPrefix + levelName, 1);
 
-            UnlockNextLevel();
+            UnlockNextLevel(levelName);
 
             PlayerPrefs.Save();
 
@@ -42,8 +44,17 @@ namespace AlgoDungeon.Core
 
         public static bool IsUnlocked(string levelName)
         {
-            // Η πρώτη Selection πίστα πρέπει να είναι πάντα unlocked.
+            if (string.IsNullOrWhiteSpace(levelName))
+                return false;
+
+            // Το πρώτο level κάθε αλγορίθμου είναι πάντα διαθέσιμο.
+            if (levelName == "Bubble_Level_01")
+                return true;
+
             if (levelName == "Selection_Level_01")
+                return true;
+
+            if (levelName == "Insertion_Level_01")
                 return true;
 
             return PlayerPrefs.GetInt(UnlockedKeyPrefix + levelName, 0) == 1;
@@ -51,35 +62,61 @@ namespace AlgoDungeon.Core
 
         public static void UnlockLevel(string levelName)
         {
-            PlayerPrefs.SetInt(UnlockedKeyPrefix + levelName, 1);
-            PlayerPrefs.Save();
-        }
-
-        private static void UnlockNextLevel()
-        {
-            int currentIndex = SceneManager.GetActiveScene().buildIndex;
-            int nextIndex = currentIndex + 1;
-
-            if (nextIndex >= SceneManager.sceneCountInBuildSettings)
+            if (string.IsNullOrWhiteSpace(levelName))
                 return;
 
-            string nextScenePath = SceneUtility.GetScenePathByBuildIndex(nextIndex);
-            string nextSceneName = System.IO.Path.GetFileNameWithoutExtension(nextScenePath);
+            PlayerPrefs.SetInt(UnlockedKeyPrefix + levelName, 1);
+            PlayerPrefs.Save();
 
-            // Ξεκλειδώνουμε μόνο Selection levels, όχι MainMenu, AlgorithmSelect κλπ.
-            if (nextSceneName.StartsWith("Selection_Level_"))
-            {
-                UnlockLevel(nextSceneName);
-                Debug.Log($"Unlocked next level: {nextSceneName}");
-            }
+            Debug.Log($"Unlocked level: {levelName}");
+        }
+
+        private static void UnlockNextLevel(string currentLevelName)
+        {
+            string nextLevelName = GetNextLevelName(currentLevelName);
+
+            if (string.IsNullOrWhiteSpace(nextLevelName))
+                return;
+
+            UnlockLevel(nextLevelName);
+        }
+
+        private static string GetNextLevelName(string currentLevelName)
+        {
+            // Περιμένουμε ονόματα τύπου:
+            // Bubble_Level_01
+            // Selection_Level_01
+            // Insertion_Level_01
+
+            const string marker = "_Level_";
+
+            int markerIndex = currentLevelName.LastIndexOf(marker);
+
+            if (markerIndex < 0)
+                return null;
+
+            string algorithmPrefix = currentLevelName.Substring(0, markerIndex);
+            string levelNumberText = currentLevelName.Substring(markerIndex + marker.Length);
+
+            if (!int.TryParse(levelNumberText, out int currentLevelNumber))
+                return null;
+
+            int nextLevelNumber = currentLevelNumber + 1;
+
+            // Έχεις 4 levels ανά αλγόριθμο.
+            if (nextLevelNumber > 4)
+                return null;
+
+            return $"{algorithmPrefix}_Level_{nextLevelNumber:00}";
         }
 
         public static void ResetProgress()
         {
             PlayerPrefs.DeleteAll();
 
-            // Ξεκλειδώνουμε ξανά την πρώτη πίστα.
+            UnlockLevel("Bubble_Level_01");
             UnlockLevel("Selection_Level_01");
+            UnlockLevel("Insertion_Level_01");
 
             PlayerPrefs.Save();
 

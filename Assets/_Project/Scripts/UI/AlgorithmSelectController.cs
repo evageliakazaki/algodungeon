@@ -9,6 +9,7 @@ namespace AlgoDungeon.UI
         [SerializeField] private string mainMenuScene = "MainMenu";
         [SerializeField] private string selectionTutorialScene = "SelectionTutorial";
         [SerializeField] private string bubbleFirstLevel = "Bubble_Level_01";
+        [SerializeField] private string insertionLevelSelectScene = "InsertionLevelSelect";
 
         public void PlaySelectionSort()
         {
@@ -18,6 +19,11 @@ namespace AlgoDungeon.UI
         public void PlayBubbleSort()
         {
             SceneManager.LoadScene(bubbleFirstLevel);
+        }
+
+        public void PlayInsertionSort()
+        {
+            SceneManager.LoadScene(insertionLevelSelectScene);
         }
 
         public void BackToMainMenu()
