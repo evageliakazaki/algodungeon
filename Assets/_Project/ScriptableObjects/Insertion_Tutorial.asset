@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a91a34a2efe771a4fb99533cf91c3d19, type: 3}
   m_Name: Insertion_Tutorial
   m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.Data.LevelData
-  levelName: Selection Sort Tutorial
+  levelName: Insertation Sort Tutorial
   levelNumber: 0
   algorithm: 2
   inputArray: 0300000001000000040000000200000005000000
-  startPosition: {x: 0, y: 0}
-  tileStartPosition: {x: 0, y: 0}
+  startPosition: {x: 0, y: -0.4}
+  tileStartPosition: {x: 0, y: 0.25}
   tileSpacing: 1.2
   tutorialText: 
   pseudocodeText: 

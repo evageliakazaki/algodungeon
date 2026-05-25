@@ -20,7 +20,6 @@ namespace AlgoDungeon.Sorting
         [SerializeField] private float swapAnimationDuration = 0.3f;
 
         private MonsterTile activeKey;
-        private int keyCurrentIndex;
         private int tutorialStep;
         private bool tutorialCompleted;
         private bool isBusy;
@@ -30,7 +29,6 @@ namespace AlgoDungeon.Sorting
             base.Initialize(manager);
 
             activeKey = null;
-            keyCurrentIndex = 0;
             tutorialStep = 0;
             tutorialCompleted = false;
             isBusy = false;
@@ -42,12 +40,15 @@ namespace AlgoDungeon.Sorting
                 startButton.onClick.AddListener(LoadFirstInsertionLevel);
             }
 
-            if (arrayManager != null && arrayManager.Tiles != null && arrayManager.Tiles.Count > 0)
+            if (arrayManager != null && arrayManager.Tiles != null)
             {
                 ResetAllStates();
-                arrayManager.Tiles[0].SetState(TileState.Sorted);
+
+                if (arrayManager.Tiles.Count > 0)
+                    arrayManager.Tiles[0].SetState(TileState.Sorted);
             }
 
+            ShowFeedback("");
             SetStep(0);
         }
 
@@ -62,48 +63,51 @@ namespace AlgoDungeon.Sorting
             switch (tutorialStep)
             {
                 case 0:
-                    SelectFirstKey(tile);
+                    SelectKey(tile, 1, 1);
                     break;
 
                 case 1:
-                    CompareOneWithThree(tile);
+                    CompareAndSwapLeft(tile, 3, nameof(AfterFirstSwap));
                     break;
 
                 case 2:
-                    SelectSecondKey(tile);
+                    SelectKey(tile, 4, 3);
                     break;
 
                 case 3:
-                    CompareTwoWithFour(tile);
+                    CompareNoSwap(tile, 3, nameof(AfterFourComparison));
                     break;
 
                 case 4:
-                    CompareTwoWithThree(tile);
+                    SelectKey(tile, 2, 5);
+                    break;
+
+                case 5:
+                    CompareAndSwapLeft(tile, 4, nameof(AfterSecondSwap));
+                    break;
+
+                case 6:
+                    CompareAndSwapLeft(tile, 3, nameof(AfterThirdSwap));
                     break;
             }
         }
 
-        private void SelectFirstKey(MonsterTile tile)
+        private void SelectKey(MonsterTile tile, int expectedValue, int nextStep)
         {
-            // Initial array should be: 3, 1, 4, 2, 5
-            // First unsorted monster is 1.
-            if (tile.Value != 1)
+            if (tile.Value != expectedValue)
             {
-                ShowFeedback("First select 1, the first unsorted monster.");
-                tile.SetState(TileState.Comparing);
-                Invoke(nameof(ResetNonSortedStates), 0.4f);
+                ShowFeedback($"Move to {expectedValue} and press E.");
+                FlashTile(tile);
                 return;
             }
 
             activeKey = tile;
-            keyCurrentIndex = tile.CurrentIndex;
             activeKey.SetState(TileState.Selected);
 
-            SetStep(1);
-            ShowFeedback("Good! Now compare 1 with the monster on its left: 3.");
+            SetStep(nextStep);
         }
 
-        private void CompareOneWithThree(MonsterTile tile)
+        private void CompareAndSwapLeft(MonsterTile tile, int expectedLeftValue, string callbackName)
         {
             if (activeKey == null)
             {
@@ -111,133 +115,28 @@ namespace AlgoDungeon.Sorting
                 return;
             }
 
-            if (tile.Value != 3 || !IsLeftNeighbor(tile))
+            if (tile.Value != expectedLeftValue || !IsLeftNeighbor(tile))
             {
-                ShowFeedback("Select the left neighbor of 1, which is 3.");
-                tile.SetState(TileState.Comparing);
-                Invoke(nameof(ResetNonSortedStates), 0.4f);
+                ShowFeedback($"Compare {activeKey.Value} with the monster on its left: {expectedLeftValue}.");
+                FlashTile(tile);
                 return;
             }
 
-            CompareAndSwapLeft(tile, nameof(AfterFirstSwap));
-        }
+            int keyIndex = activeKey.CurrentIndex;
+            int leftIndex = keyIndex - 1;
 
-        private void AfterFirstSwap()
-        {
-            // Array becomes: 1, 3, 4, 2, 5
-            isBusy = false;
-            activeKey = null;
+            MonsterTile leftTile = arrayManager.Tiles[leftIndex];
 
-            ResetAllStates();
+            GameEvents.TilesCompared(keyIndex, leftIndex);
 
-            arrayManager.Tiles[0].SetState(TileState.Sorted);
-            arrayManager.Tiles[1].SetState(TileState.Sorted);
-
-            SetStep(2);
-        }
-
-        private void SelectSecondKey(MonsterTile tile)
-        {
-            // Now the next important unsorted monster is 2.
-            if (tile.Value != 2)
-            {
-                ShowFeedback("Now select 2, the next monster that must move left.");
-                tile.SetState(TileState.Comparing);
-                Invoke(nameof(ResetNonSortedStates), 0.4f);
-                return;
-            }
-
-            activeKey = tile;
-            keyCurrentIndex = tile.CurrentIndex;
-            activeKey.SetState(TileState.Selected);
-
-            SetStep(3);
-            ShowFeedback("Good! Now compare 2 with the monster on its left: 4.");
-        }
-
-        private void CompareTwoWithFour(MonsterTile tile)
-        {
-            if (activeKey == null)
-            {
-                SetStep(2);
-                return;
-            }
-
-            if (tile.Value != 4 || !IsLeftNeighbor(tile))
-            {
-                ShowFeedback("Select the left neighbor of 2, which is 4.");
-                tile.SetState(TileState.Comparing);
-                Invoke(nameof(ResetNonSortedStates), 0.4f);
-                return;
-            }
-
-            CompareAndSwapLeft(tile, nameof(AfterSecondSwap));
-        }
-
-        private void AfterSecondSwap()
-        {
-            // Array becomes: 1, 3, 2, 4, 5
-            isBusy = false;
-
-            ResetNonSortedStates();
-
-            if (activeKey != null)
-            {
-                keyCurrentIndex = activeKey.CurrentIndex;
-                activeKey.SetState(TileState.Selected);
-            }
-
-            SetStep(4);
-        }
-
-        private void CompareTwoWithThree(MonsterTile tile)
-        {
-            if (activeKey == null)
-            {
-                SetStep(2);
-                return;
-            }
-
-            if (tile.Value != 3 || !IsLeftNeighbor(tile))
-            {
-                ShowFeedback("2 must keep moving left. Select its left neighbor: 3.");
-                tile.SetState(TileState.Comparing);
-                Invoke(nameof(ResetNonSortedStates), 0.4f);
-                return;
-            }
-
-            CompareAndSwapLeft(tile, nameof(AfterThirdSwap));
-        }
-
-        private void AfterThirdSwap()
-        {
-            // Array becomes: 1, 2, 3, 4, 5
-            isBusy = false;
-            activeKey = null;
-
-            CompleteTutorial();
-        }
-
-        private void CompareAndSwapLeft(MonsterTile leftTile, string callbackName)
-        {
-            int leftIndex = activeKey.CurrentIndex - 1;
-
-            if (leftIndex < 0)
-                return;
-
-            MonsterTile currentKeyTile = arrayManager.Tiles[activeKey.CurrentIndex];
-
-            GameEvents.TilesCompared(currentKeyTile.CurrentIndex, leftTile.CurrentIndex);
-
-            currentKeyTile.SetState(TileState.Comparing);
+            activeKey.SetState(TileState.Comparing);
             leftTile.SetState(TileState.Comparing);
 
-            if (currentKeyTile.Value < leftTile.Value)
+            if (activeKey.Value < leftTile.Value)
             {
                 isBusy = true;
 
-                arrayManager.SwapTiles(leftIndex, currentKeyTile.CurrentIndex);
-                keyCurrentIndex = leftIndex;
+                arrayManager.SwapTiles(leftIndex, keyIndex);
 
                 ShowFeedback("Correct! The key is smaller, so it moves left.");
 
@@ -248,6 +147,86 @@ namespace AlgoDungeon.Sorting
                 ShowFeedback("This monster does not need to move left.");
                 Invoke(nameof(ResetNonSortedStates), 0.4f);
             }
+        }
+
+        private void CompareNoSwap(MonsterTile tile, int expectedLeftValue, string callbackName)
+        {
+            if (activeKey == null)
+            {
+                SetStep(2);
+                return;
+            }
+
+            if (tile.Value != expectedLeftValue || !IsLeftNeighbor(tile))
+            {
+                ShowFeedback($"Compare {activeKey.Value} with the monster on its left: {expectedLeftValue}.");
+                FlashTile(tile);
+                return;
+            }
+
+            int keyIndex = activeKey.CurrentIndex;
+            int leftIndex = keyIndex - 1;
+
+            MonsterTile leftTile = arrayManager.Tiles[leftIndex];
+
+            GameEvents.TilesCompared(keyIndex, leftIndex);
+
+            activeKey.SetState(TileState.Comparing);
+            leftTile.SetState(TileState.Comparing);
+
+            if (activeKey.Value >= leftTile.Value)
+            {
+                ShowFeedback("Correct! The key is already in the right position.");
+                isBusy = true;
+                Invoke(callbackName, 0.5f);
+            }
+            else
+            {
+                ShowFeedback("This key should move left.");
+                FlashTile(tile);
+            }
+        }
+
+        private void AfterFirstSwap()
+        {
+            isBusy = false;
+            activeKey = null;
+
+            ResetAllStates();
+            MarkSortedUntil(1);
+
+            SetStep(2);
+        }
+
+        private void AfterFourComparison()
+        {
+            isBusy = false;
+            activeKey = null;
+
+            ResetAllStates();
+            MarkSortedUntil(2);
+
+            SetStep(4);
+        }
+
+        private void AfterSecondSwap()
+        {
+            isBusy = false;
+
+            ResetAllStates();
+
+            if (activeKey != null)
+                activeKey.SetState(TileState.Selected);
+
+            SetStep(6);
+        }
+
+        private void AfterThirdSwap()
+        {
+            isBusy = false;
+            activeKey = null;
+
+            CompleteTutorial();
         }
 
         private bool IsLeftNeighbor(MonsterTile tile)
@@ -274,13 +253,10 @@ namespace AlgoDungeon.Sorting
                 }
             }
 
-            SetStep(5);
-            ShowFeedback("Great! The monsters are now sorted using Insertion Sort.");
+            SetStep(7);
 
             if (startButton != null)
-            {
                 startButton.gameObject.SetActive(true);
-            }
         }
 
         private void SetStep(int step)
@@ -294,64 +270,75 @@ namespace AlgoDungeon.Sorting
                         "Controls:\n" +
                         "Move with W A S D or the Arrow Keys.\n" +
                         "Press E near a monster to select it.\n\n" +
-                        "Insertion Sort rule:\n" +
+                        "Insertion Sort:\n" +
                         "The first monster is already sorted.\n" +
-                        "Select the first unsorted monster.\n" +
-                        "Compare it with the monster on its left.\n" +
-                        "If it is smaller, swap it left.\n\n" +
-                        "Move to 1 and press E."
+                        "Select the first unsorted monster as the key."
                     );
-                    ShowFeedback("Move to 1 and press E.");
+
+                    // Important:
+                    // Feedback starts empty, so the yellow text does not appear
+                    // before the player's first correct action.
+                    ShowFeedback("");
                     break;
 
                 case 1:
                     SetInstruction(
-                        "Good!\n\n" +
                         "1 is the key.\n" +
-                        "Now compare it with the monster on its left.\n\n" +
-                        "Move to 3 and press E."
-                    );
-                    break;
-
-                case 2:
-                    SetInstruction(
-                        "Great! 1 moved left.\n\n" +
-                        "Now the next important monster is 2.\n" +
-                        "It must move left until it reaches the correct position.\n\n" +
-                        "Move to 2 and press E."
-                    );
-                    ShowFeedback("Move to 2 and press E.");
-                    break;
-
-                case 3:
-                    SetInstruction(
-                        "Good!\n\n" +
-                        "2 is the key.\n" +
-                        "Compare it with the monster on its left.\n\n" +
-                        "Move to 4 and press E."
-                    );
-                    break;
-
-                case 4:
-                    SetInstruction(
-                        "Correct! 2 moved left once.\n\n" +
-                        "But 2 is still smaller than the monster on its left.\n" +
-                        "Compare it again.\n\n" +
-                        "Move to 3 and press E."
+                        "Compare it with the monster on its left."
                     );
                     ShowFeedback("Move to 3 and press E.");
                     break;
 
+                case 2:
+                    SetInstruction(
+                        "Great! 1 moved left.\n" +
+                        "Now continue with the next unsorted monster."
+                    );
+                    ShowFeedback("Move to 4 and press E.");
+                    break;
+
+                case 3:
+                    SetInstruction(
+                        "4 is the key.\n" +
+                        "Compare it with the monster on its left."
+                    );
+                    ShowFeedback("Move to 3 and press E.");
+                    break;
+
+                case 4:
+                    SetInstruction(
+                        "4 is already in the correct position.\n" +
+                        "Now the next key is 2."
+                    );
+                    ShowFeedback("Move to 2 and press E.");
+                    break;
+
                 case 5:
                     SetInstruction(
-                        "Excellent!\n\n" +
+                        "2 is the key.\n" +
+                        "Compare it with the monster on its left."
+                    );
+                    ShowFeedback("Move to 4 and press E.");
+                    break;
+
+                case 6:
+                    SetInstruction(
+                        "Correct! 2 moved left once.\n" +
+                        "It is still smaller than the monster on its left."
+                    );
+                    ShowFeedback("Move to 3 and press E.");
+                    break;
+
+                case 7:
+                    SetInstruction(
+                        "Excellent!\n" +
                         "You sorted the monsters using Insertion Sort:\n" +
                         "1. Pick the first unsorted monster.\n" +
                         "2. Compare it with the monster on its left.\n" +
                         "3. Move it left while it is smaller.\n" +
-                        "4. Repeat until the row is sorted.\n\n" +
-                        "You are ready for the dungeon."
+                        "4. Repeat until the row is sorted."
                     );
+                    ShowFeedback("You are ready for the dungeon.");
                     break;
             }
         }
@@ -366,8 +353,25 @@ namespace AlgoDungeon.Sorting
         {
             if (feedbackText != null)
                 feedbackText.text = message;
+        }
 
-            Debug.Log(message);
+        private void FlashTile(MonsterTile tile)
+        {
+            if (tile != null)
+                tile.SetState(TileState.Comparing);
+
+            isBusy = true;
+            Invoke(nameof(AfterWrongTutorialAction), 0.4f);
+        }
+
+        private void AfterWrongTutorialAction()
+        {
+            isBusy = false;
+
+            ResetNonSortedStates();
+
+            if (activeKey != null)
+                activeKey.SetState(TileState.Selected);
         }
 
         private void ResetNonSortedStates()
@@ -380,9 +384,6 @@ namespace AlgoDungeon.Sorting
                 if (tile.GetState() != TileState.Sorted)
                     tile.SetState(TileState.Idle);
             }
-
-            if (activeKey != null)
-                activeKey.SetState(TileState.Selected);
         }
 
         private void ResetAllStates()
@@ -393,6 +394,19 @@ namespace AlgoDungeon.Sorting
             foreach (MonsterTile tile in arrayManager.Tiles)
             {
                 tile.SetState(TileState.Idle);
+            }
+        }
+
+        private void MarkSortedUntil(int lastIndex)
+        {
+            if (arrayManager == null || arrayManager.Tiles == null)
+                return;
+
+            int maxIndex = Mathf.Min(lastIndex, arrayManager.Tiles.Count - 1);
+
+            for (int i = 0; i <= maxIndex; i++)
+            {
+                arrayManager.Tiles[i].SetState(TileState.Sorted);
             }
         }
 

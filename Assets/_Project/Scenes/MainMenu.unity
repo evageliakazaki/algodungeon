@@ -3702,8 +3702,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: AlgoDungeon
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 305e42cc10b638446af8f97454342354, type: 2}
+  m_sharedMaterial: {fileID: -8224904545795643538, guid: 305e42cc10b638446af8f97454342354, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5378,62 +5378,62 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Move with W A S D or the Arrow Keys.
 
-    
 
-    Press E near a monster
-    to select it.
 
-    
+    Press E near a monster to
+    select it.
 
-    Your goal is to sort the monsters from the smallest
-    number to the largest number.
 
-    
+
+    Your goal is to sort the monsters from the smallest number
+    to the largest number.
+
+
 
     Selection Sort:
 
-    1. Select the
-    first unsorted monster.
+    1. Select the first unsorted
+    monster.
 
-    2. Select the smallest monster in the unsorted
-    part.
+    2. Select the smallest monster in the unsorted part.
 
-    3. Swap them.
+    3. Swap
+    them.
 
-    
+
 
     Bubble Sort:
 
-    1. Compare two adjacent
-    monsters.
+    1. Compare two adjacent monsters.
 
-    2. If the left monster is bigger than the right monster, swap
-    them.
+    2. If the
+    left monster is bigger than the right monster, swap them.
 
-    3. Continue comparing adjacent monsters until the row is sorted.
+    3. Continue comparing
+    adjacent monsters until the row is sorted.
 
-    
 
-    Insertion
-    Sort:
 
-    1. The first monster is considered already sorted.
+    Insertion Sort:
 
-    2. Select
-    the first unsorted monster. This monster is the key.
+    1. The
+    first monster is considered already sorted.
 
-    3. Compare the key
-    with the monster on its left.
+    2. Select the first unsorted
+    monster. This monster is the key.
+
+    3. Compare the key with the monster on
+    its left.
 
     4. If the key is smaller, swap it left.
 
-    5.
-    Keep moving the key left until it reaches the correct position.
+    5. Keep moving the
+    key left until it reaches the correct position.
 
-    
 
-    3
-    mistakes means Game Over.'
+
+    3 mistakes means Game
+    Over.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6168,7 +6168,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: How to Play
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 305e42cc10b638446af8f97454342354, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -6235,7 +6235,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1988102056

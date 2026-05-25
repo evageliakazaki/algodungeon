@@ -119,55 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &64893554
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 64893556}
-  - component: {fileID: 64893557}
-  m_Layer: 0
-  m_Name: InsertionSortRoom
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &64893556
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 64893554}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &64893557
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 64893554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e31d1c00ef274cf4ea807aea704e00b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.Sorting.InsertionTutorialRoom
-  instructionText: {fileID: 1173839332}
-  feedbackText: {fileID: 878384245}
-  startButton: {fileID: 1210152928}
-  firstInsertionLevel: Insertion_Level_01
-  swapAnimationDuration: 0.3
 --- !u!1 &416926777
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,7 +145,7 @@ Transform:
   m_GameObject: {fileID: 416926777}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.15892, y: -0.71634, z: 0}
+  m_LocalPosition: {x: -2.15892, y: -0.9999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -215,7 +166,7 @@ MonoBehaviour:
   levelData: {fileID: 11400000, guid: 7eb5c81e868bbf941ba54819c57f6bba, type: 2}
   monsterTilePrefab: {fileID: 1674916360504067563, guid: c8aec0e3face6cc4a9ceed5336566991, type: 3}
   tilesParent: {fileID: 927410349}
-  sortingRoom: {fileID: 64893557}
+  sortingRoom: {fileID: 1746753849}
 --- !u!1 &574415847
 GameObject:
   m_ObjectHideFlags: 0
@@ -337,7 +288,7 @@ Transform:
   m_GameObject: {fileID: 599823084}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2.6, z: 0}
+  m_LocalPosition: {x: 0, y: -2, z: 0}
   m_LocalScale: {x: 0.15, y: 0.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -798,7 +749,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -15}
+  m_AnchoredPosition: {x: 0, y: -280}
   m_SizeDelta: {x: 1200, y: 60}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &878384244
@@ -1147,9 +1098,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -250}
+  m_AnchoredPosition: {x: 0, y: -45}
   m_SizeDelta: {x: 1400, y: 200}
-  m_Pivot: {x: 0.5, y: 0}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1173839331
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1183,28 +1134,7 @@ MonoBehaviour:
     Move with W A S D or the Arrow Keys.
 
     Press E near
-    a monster to select it.
-
-
-
-    Insertion Sort:
-
-    The first monster is already
-    sorted.
-
-    Select the first unsorted monster.
-
-    Compare it with the monster
-    on its left.
-
-    If it is smaller, it swaps left.
-
-
-
-    Move to 1 and press
-    E.
-
-    Then move to 3 and press E.'
+    a monster to select it.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1231,8 +1161,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -1338,19 +1268,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1210152929}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 64893557}
-        m_TargetAssemblyTypeName: AlgoDungeon.Sorting.InsertionTutorialRoom, Assembly-CSharp
-        m_MethodName: LoadFirstInsertionLevel
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1210152929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1500,7 +1418,7 @@ GameObject:
   - component: {fileID: 1357264383}
   - component: {fileID: 1357264382}
   m_Layer: 5
-  m_Name: Insertion Sort Tutorial
+  m_Name: AlgorithmNameText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1545,10 +1463,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Insertion Sort
+  m_text: 'InsertionSort
+
+'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 305e42cc10b638446af8f97454342354, type: 2}
+  m_sharedMaterial: {fileID: -8224904545795643538, guid: 305e42cc10b638446af8f97454342354, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1697,12 +1617,61 @@ Transform:
   m_GameObject: {fileID: 1395068758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.4, z: 0}
+  m_LocalPosition: {x: 0, y: -0.8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1746753846
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1746753848}
+  - component: {fileID: 1746753849}
+  m_Layer: 0
+  m_Name: InsertionTutorialRoom
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1746753848
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746753846}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1746753849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1746753846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e31d1c00ef274cf4ea807aea704e00b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.Sorting.InsertionTutorialRoom
+  instructionText: {fileID: 1173839332}
+  feedbackText: {fileID: 878384245}
+  startButton: {fileID: 1210152928}
+  firstInsertionLevel: Insertion_Level_01
+  swapAnimationDuration: 0.3
 --- !u!1001 &2250125437428809666
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1721,7 +1690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3734595981699391795, guid: 4d8e5209dc1c0044b8bb13d604b3bc54, type: 3}
       propertyPath: algorithmSelectScene
-      value: InsertionLevelSelect
+      value: AlgorithmSelect
       objectReference: {fileID: 0}
     - target: {fileID: 5070451218159732258, guid: 4d8e5209dc1c0044b8bb13d604b3bc54, type: 3}
       propertyPath: m_Pivot.x
@@ -1830,4 +1799,4 @@ SceneRoots:
   - {fileID: 1258342990}
   - {fileID: 1395068760}
   - {fileID: 574415849}
-  - {fileID: 64893556}
+  - {fileID: 1746753848}
