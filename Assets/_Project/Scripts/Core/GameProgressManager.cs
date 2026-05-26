@@ -47,7 +47,6 @@ namespace AlgoDungeon.Core
             if (string.IsNullOrWhiteSpace(levelName))
                 return false;
 
-            // Το πρώτο level κάθε αλγορίθμου είναι πάντα διαθέσιμο.
             if (levelName == "Bubble_Level_01")
                 return true;
 
@@ -55,6 +54,15 @@ namespace AlgoDungeon.Core
                 return true;
 
             if (levelName == "Insertion_Level_01")
+                return true;
+            
+            if (levelName == "Bubble_Desc_Level_01")
+                return true;
+
+            if (levelName == "Selection_Desc_Level_01")
+                return true;
+
+            if (levelName == "Insertion_Desc_Level_01")
                 return true;
 
             return PlayerPrefs.GetInt(UnlockedKeyPrefix + levelName, 0) == 1;
@@ -83,11 +91,6 @@ namespace AlgoDungeon.Core
 
         private static string GetNextLevelName(string currentLevelName)
         {
-            // Περιμένουμε ονόματα τύπου:
-            // Bubble_Level_01
-            // Selection_Level_01
-            // Insertion_Level_01
-
             const string marker = "_Level_";
 
             int markerIndex = currentLevelName.LastIndexOf(marker);
@@ -103,7 +106,6 @@ namespace AlgoDungeon.Core
 
             int nextLevelNumber = currentLevelNumber + 1;
 
-            // Έχεις 4 levels ανά αλγόριθμο.
             if (nextLevelNumber > 4)
                 return null;
 
@@ -117,6 +119,9 @@ namespace AlgoDungeon.Core
             UnlockLevel("Bubble_Level_01");
             UnlockLevel("Selection_Level_01");
             UnlockLevel("Insertion_Level_01");
+            UnlockLevel("Bubble_Desc_Level_01");
+            UnlockLevel("Selection_Desc_Level_01");
+            UnlockLevel("Insertion_Desc_Level_01");
 
             PlayerPrefs.Save();
 

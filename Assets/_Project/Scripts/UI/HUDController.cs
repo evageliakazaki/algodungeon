@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 using AlgoDungeon.Core;
+using System.Collections;
 
 namespace AlgoDungeon.UI
 {
@@ -204,12 +205,18 @@ namespace AlgoDungeon.UI
 
         private void RestartLevel()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayReset();
+
             string currentSceneName = SceneManager.GetActiveScene().name;
-            SceneManager.LoadScene(currentSceneName);
+            StartCoroutine(LoadSceneAfterSound(currentSceneName));
         }
 
-        private void LoadNextLevelByName()
+       private void LoadNextLevelByName()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayPlayStart();
+
             string currentSceneName = SceneManager.GetActiveScene().name;
             string nextSceneName = GetNextLevelName(currentSceneName);
 
@@ -221,8 +228,7 @@ namespace AlgoDungeon.UI
 
             if (Application.CanStreamedLevelBeLoaded(nextSceneName))
             {
-                SceneManager.LoadScene(nextSceneName);
-            }
+                StartCoroutine(LoadSceneAfterSound(nextSceneName));            }
             else
             {
                 Debug.LogWarning($"Δεν βρέθηκε η επόμενη σκηνή: {nextSceneName}. Πηγαίνω στο AlgorithmSelect.");
@@ -232,9 +238,12 @@ namespace AlgoDungeon.UI
 
         private void GoToAlgorithmSelect()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayTransition();
+
             if (Application.CanStreamedLevelBeLoaded(algorithmSelectSceneName))
             {
-                SceneManager.LoadScene(algorithmSelectSceneName);
+                StartCoroutine(LoadSceneAfterSound(algorithmSelectSceneName));
             }
             else
             {
@@ -289,6 +298,11 @@ namespace AlgoDungeon.UI
                 if (starImages[i] != null)
                     starImages[i].gameObject.SetActive(i < stars);
             }
+        }
+        private IEnumerator LoadSceneAfterSound(string sceneName, float delay = 0.18f)
+        {
+            yield return new WaitForSeconds(delay);
+            SceneManager.LoadScene(sceneName);
         }
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using AlgoDungeon.Sorting;
+using AlgoDungeon.Core;
 
 public class PlayerInteractor : MonoBehaviour
 {
@@ -38,6 +39,9 @@ public class PlayerInteractor : MonoBehaviour
 
         if (closestTile == null)
             return;
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySelectMonster();
 
         closestTile.OnInteract();
     }

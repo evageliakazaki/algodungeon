@@ -59,13 +59,27 @@ namespace AlgoDungeon.UI
                     cardImage.color = isUnlocked ? unlockedColor : lockedColor;
             }
 
+            ConfigureButton();
+        }
+
+        public void SetupSceneOnly(string sceneName, bool unlocked = true)
+        {
+            targetScene = sceneName;
+            isUnlocked = unlocked;
+
+            if (lockOverlay != null)
+                lockOverlay.SetActive(!isUnlocked);
+
+            ConfigureButton();
+        }
+
+        private void ConfigureButton()
+        {
             if (button != null)
             {
-                button.interactable = isUnlocked;
+                button.interactable = true;
                 button.onClick.RemoveAllListeners();
-
-                if (isUnlocked)
-                    button.onClick.AddListener(LoadTargetScene);
+                button.onClick.AddListener(HandleClick);
             }
         }
 
@@ -92,6 +106,22 @@ namespace AlgoDungeon.UI
                 return;
 
             SceneManager.LoadScene(targetScene);
+        }
+
+        private void HandleClick()
+        {
+            if (!isUnlocked)
+            {
+                if (AlgoDungeon.Core.AudioManager.Instance != null)
+                    AlgoDungeon.Core.AudioManager.Instance.PlayLocked();
+
+                return;
+            }
+
+            if (AlgoDungeon.Core.AudioManager.Instance != null)
+                AlgoDungeon.Core.AudioManager.Instance.PlayButtonClick();
+
+            LoadTargetScene();
         }
     }
 }

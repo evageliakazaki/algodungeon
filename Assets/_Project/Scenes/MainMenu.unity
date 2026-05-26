@@ -364,14 +364,36 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.Core.AudioManager
   musicSource: {fileID: 48369356}
   sfxSource: {fileID: 236732738}
-  mainMusic: {fileID: 8300000, guid: 39178a6cb5a796143a8ec4dad273c507, type: 3}
-  buttonClickSfx: {fileID: 8300000, guid: 58a10ea3d5fdadf40938fb04304b06ce, type: 3}
-  compareSfx: {fileID: 8300000, guid: d2226590663ca3a43b7487420537bc2b, type: 3}
-  swapSfx: {fileID: 8300000, guid: e70c5e0b379e72148bf0fef0a68ffd3d, type: 3}
-  victorySfx: {fileID: 8300000, guid: aaa8ba40f0b2c9342ace854f6fb40813, type: 3}
-  gameOverSfx: {fileID: 8300000, guid: 1d6cd3391c860464286613b29f6cbbef, type: 3}
-  musicVolume: 0.45
-  sfxVolume: 0.75
+  menuMusic: {fileID: 8300000, guid: b31d1a2c5d4bcc342b3fdf8e04851353, type: 3}
+  levelMusic: {fileID: 8300000, guid: 0a8cde83d50861d4c9c370036270f722, type: 3}
+  buttonClickSfx: {fileID: 8300000, guid: 6dab00922a6aca648839e59613575ca1, type: 3}
+  playStartSfx: {fileID: 8300000, guid: bef9b8df1b125ce4eb01d555fc3f53dd, type: 3}
+  backSfx: {fileID: 8300000, guid: b20e02e14a09df540aceca0ad6d87830, type: 3}
+  transitionSfx: {fileID: 8300000, guid: bef9b8df1b125ce4eb01d555fc3f53dd, type: 3}
+  gearSfx: {fileID: 8300000, guid: 32c3acb3b7871b949839d29a22810d7d, type: 3}
+  selectMonsterSfx: {fileID: 8300000, guid: 0c9405e39de8d644793678a4e7ad673f, type: 3}
+  wrongMoveSfx: {fileID: 8300000, guid: 9b4b657263d217541963ac35ffc27235, type: 3}
+  compareSfx: {fileID: 8300000, guid: 0c9405e39de8d644793678a4e7ad673f, type: 3}
+  swapSfx: {fileID: 8300000, guid: 660d7ca3d7a51e045a81f96469100ed0, type: 3}
+  lockedSfx: {fileID: 8300000, guid: 9b4b657263d217541963ac35ffc27235, type: 3}
+  victorySfx: {fileID: 8300000, guid: a15968c07920f7b4eb94ca0638355188, type: 3}
+  gameOverSfx: {fileID: 8300000, guid: acce5bb36d844534388cf83378a485e0, type: 3}
+  resetSfx: {fileID: 8300000, guid: 32c3acb3b7871b949839d29a22810d7d, type: 3}
+  bookOpenSfx: {fileID: 8300000, guid: a06ad169c3938d745a53a4b3c81d1e31, type: 3}
+  bookCloseSfx: {fileID: 8300000, guid: b20e02e14a09df540aceca0ad6d87830, type: 3}
+  pageTurnSfx: {fileID: 8300000, guid: bcdd31df900dea740bbeb60fa28d02e7, type: 3}
+  footstepSfx:
+  - {fileID: 8300000, guid: f2d5eb38bf9264f4f9736e65c6e28465, type: 3}
+  - {fileID: 8300000, guid: 2334fde969ae79447a7c4e9b6df79234, type: 3}
+  - {fileID: 8300000, guid: b55c578121dd7404480cf94409441fa0, type: 3}
+  - {fileID: 8300000, guid: b6bb8779270c8374785a211c7fa9d111, type: 3}
+  menuMusicVolume: 0.28
+  levelMusicVolume: 0.28
+  resultMusicVolumeMultiplier: 0.35
+  uiVolume: 0.55
+  gameplayVolume: 0.5
+  footstepVolume: 0.07
+  resultVolume: 1
 --- !u!4 &31446615
 Transform:
   m_ObjectHideFlags: 0
@@ -1516,19 +1538,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 312957140}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1618264640}
-        m_TargetAssemblyTypeName: AlgoDungeon.UI.SettingsAudioController, Assembly-CSharp
-        m_MethodName: ToggleSfx
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &312957140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4265,19 +4275,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1179968370}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1618264640}
-        m_TargetAssemblyTypeName: AlgoDungeon.UI.SettingsAudioController, Assembly-CSharp
-        m_MethodName: ToggleMusic
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1179968370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5219,7 +5217,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1618264639}
-  - component: {fileID: 1618264640}
   m_Layer: 5
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -5254,20 +5251,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 850, y: 560}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1618264640
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1618264638}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9be3096e88884641b756169f3d3d443, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.SettingsAudioController
-  musicOffSlash: {fileID: 1150818115}
-  sfxOffSlash: {fileID: 55227490}
 --- !u!1 &1651893851
 GameObject:
   m_ObjectHideFlags: 0
@@ -6324,6 +6307,8 @@ MonoBehaviour:
   helpPanel: {fileID: 814569560}
   helpBookButton: {fileID: 778787341}
   closeHelpButton: {fileID: 2121514952}
+  helpScrollRect: {fileID: 1528310787}
+  pageTurnCooldown: 0.35
 --- !u!114 &1935176758
 MonoBehaviour:
   m_ObjectHideFlags: 0

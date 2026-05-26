@@ -1,5 +1,5 @@
 using UnityEngine;
-using AlgoDungeon.Core;
+using UnityEngine.SceneManagement;
 
 namespace AlgoDungeon.Core
 {
@@ -12,24 +12,51 @@ namespace AlgoDungeon.Core
         [SerializeField] private AudioSource sfxSource;
 
         [Header("Music")]
-        [SerializeField] private AudioClip mainMusic;
+        [SerializeField] private AudioClip menuMusic;
+        [SerializeField] private AudioClip levelMusic;
 
-        [Header("SFX")]
+        [Header("UI SFX")]
         [SerializeField] private AudioClip buttonClickSfx;
+        [SerializeField] private AudioClip playStartSfx;
+        [SerializeField] private AudioClip backSfx;
+        [SerializeField] private AudioClip transitionSfx;
+        [SerializeField] private AudioClip gearSfx;
+
+        [Header("Gameplay SFX")]
+        [SerializeField] private AudioClip selectMonsterSfx;
+        [SerializeField] private AudioClip wrongMoveSfx;
         [SerializeField] private AudioClip compareSfx;
         [SerializeField] private AudioClip swapSfx;
+        [SerializeField] private AudioClip lockedSfx;
         [SerializeField] private AudioClip victorySfx;
         [SerializeField] private AudioClip gameOverSfx;
+        [SerializeField] private AudioClip resetSfx;
+
+        [Header("Book SFX")]
+        [SerializeField] private AudioClip bookOpenSfx;
+        [SerializeField] private AudioClip bookCloseSfx;
+        [SerializeField] private AudioClip pageTurnSfx;
+
+        [Header("Footsteps")]
+        [SerializeField] private AudioClip[] footstepSfx;
 
         [Header("Volumes")]
-        [Range(0f, 1f)] [SerializeField] private float musicVolume = 0.45f;
-        [Range(0f, 1f)] [SerializeField] private float sfxVolume = 0.75f;
+        [Range(0f, 1f)] [SerializeField] private float menuMusicVolume = 0.28f;
+        [Range(0f, 1f)] [SerializeField] private float levelMusicVolume = 0.20f;
+        [Range(0f, 1f)] [SerializeField] private float resultMusicVolumeMultiplier = 0.35f;
+
+        [Range(0f, 1f)] [SerializeField] private float uiVolume = 0.55f;
+        [Range(0f, 1f)] [SerializeField] private float gameplayVolume = 0.55f;
+        [Range(0f, 1f)] [SerializeField] private float footstepVolume = 0.18f;
+        [Range(0f, 1f)] [SerializeField] private float resultVolume = 1.00f;
 
         private const string MusicEnabledKey = "MusicEnabled";
         private const string SfxEnabledKey = "SfxEnabled";
 
         public bool MusicEnabled { get; private set; } = true;
         public bool SfxEnabled { get; private set; } = true;
+
+        private float currentBaseMusicVolume;
 
         private void Awake()
         {
@@ -43,39 +70,50 @@ namespace AlgoDungeon.Core
             DontDestroyOnLoad(gameObject);
 
             LoadSettings();
-            SetupAudioSources();
+            SetupSources();
             ApplySettings();
-            PlayMusic();
         }
 
         private void OnEnable()
         {
-            GameEvents.OnTilesCompared += HandleTilesCompared;
-            GameEvents.OnTilesSwapped += HandleTilesSwapped;
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+
+            GameEvents.OnTilesCompared += HandleCompared;
+            GameEvents.OnTilesSwapped += HandleSwapped;
             GameEvents.OnRoomCompleted += HandleRoomCompleted;
         }
 
         private void OnDisable()
         {
-            GameEvents.OnTilesCompared -= HandleTilesCompared;
-            GameEvents.OnTilesSwapped -= HandleTilesSwapped;
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+
+            GameEvents.OnTilesCompared -= HandleCompared;
+            GameEvents.OnTilesSwapped -= HandleSwapped;
             GameEvents.OnRoomCompleted -= HandleRoomCompleted;
         }
 
-        private void SetupAudioSources()
+        private void Start()
+        {
+            UpdateMusicForCurrentScene();
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            UpdateMusicForCurrentScene();
+        }
+
+        private void SetupSources()
         {
             if (musicSource != null)
             {
                 musicSource.loop = true;
                 musicSource.playOnAwake = false;
-                musicSource.volume = musicVolume;
             }
 
             if (sfxSource != null)
             {
                 sfxSource.loop = false;
                 sfxSource.playOnAwake = false;
-                sfxSource.volume = sfxVolume;
             }
         }
 
@@ -101,70 +139,114 @@ namespace AlgoDungeon.Core
                 sfxSource.mute = !SfxEnabled;
         }
 
-        private void PlayMusic()
+        private void UpdateMusicForCurrentScene()
         {
-            if (musicSource == null || mainMusic == null)
+            string sceneName = SceneManager.GetActiveScene().name;
+
+            AudioClip targetClip;
+            float targetVolume;
+
+            if (IsMenuScene(sceneName))
+            {
+                targetClip = menuMusic;
+                targetVolume = menuMusicVolume;
+            }
+            else
+            {
+                targetClip = levelMusic;
+                targetVolume = levelMusicVolume;
+            }
+
+            PlayMusic(targetClip, targetVolume);
+        }
+
+        private bool IsMenuScene(string sceneName)
+        {
+            return sceneName == "MainMenu"
+                || sceneName == "AlgorithmSelect"
+                || sceneName == "SelectionLevelSelect"
+                || sceneName == "BubbleLevelSelect"
+                || sceneName == "InsertionLevelSelect";
+        }
+
+        private void PlayMusic(AudioClip clip, float volume)
+        {
+            if (musicSource == null || clip == null)
                 return;
 
-            if (musicSource.clip == mainMusic && musicSource.isPlaying)
-                return;
+            currentBaseMusicVolume = volume;
 
-            musicSource.clip = mainMusic;
-            musicSource.volume = musicVolume;
+            if (musicSource.clip == clip && musicSource.isPlaying)
+            {
+                musicSource.volume = currentBaseMusicVolume;
+                return;
+            }
+
+            musicSource.clip = clip;
             musicSource.loop = true;
+            musicSource.volume = currentBaseMusicVolume;
             musicSource.Play();
         }
 
-        public void SetMusicEnabled(bool enabled)
+        private void LowerMusicForResult()
         {
-            MusicEnabled = enabled;
-            ApplySettings();
-            SaveSettings();
-        }
-
-        public void SetSfxEnabled(bool enabled)
-        {
-            SfxEnabled = enabled;
-            ApplySettings();
-            SaveSettings();
+            if (musicSource != null)
+                musicSource.volume = currentBaseMusicVolume * resultMusicVolumeMultiplier;
         }
 
         public void ToggleMusic()
         {
-            SetMusicEnabled(!MusicEnabled);
+            MusicEnabled = !MusicEnabled;
+            ApplySettings();
+            SaveSettings();
         }
 
         public void ToggleSfx()
         {
-            SetSfxEnabled(!SfxEnabled);
+            SfxEnabled = !SfxEnabled;
+            ApplySettings();
+            SaveSettings();
         }
 
-        public void PlayButtonClick()
+        public void PlayButtonClick() => PlaySfx(buttonClickSfx, uiVolume);
+        public void PlayPlayStart() => PlaySfx(playStartSfx, uiVolume);
+        public void PlayBack() => PlaySfx(backSfx, uiVolume);
+        public void PlayTransition() => PlaySfx(transitionSfx, uiVolume);
+        public void PlayGear() => PlaySfx(gearSfx, uiVolume);
+
+        public void PlaySelectMonster() => PlaySfx(selectMonsterSfx, gameplayVolume);
+        public void PlayWrongMove() => PlaySfx(wrongMoveSfx, gameplayVolume);
+        public void PlayCompare() => PlaySfx(compareSfx, gameplayVolume * 0.65f);
+        public void PlaySwap() => PlaySfx(swapSfx, gameplayVolume);
+        public void PlayLocked() => PlaySfx(lockedSfx, gameplayVolume);
+        public void PlayVictory() => PlaySfx(victorySfx, resultVolume);
+        public void PlayGameOver() => PlaySfx(gameOverSfx, resultVolume);
+        public void PlayReset() => PlaySfx(resetSfx, uiVolume);
+
+        public void PlayBookOpen() => PlaySfx(bookOpenSfx, uiVolume);
+        public void PlayBookClose() => PlaySfx(bookCloseSfx, uiVolume);
+        public void PlayPageTurn() => PlaySfx(pageTurnSfx, uiVolume * 0.65f);
+
+        public void PlayFootstep()
         {
-            PlaySfx(buttonClickSfx);
+            if (!SfxEnabled)
+                return;
+
+            if (sfxSource == null || footstepSfx == null || footstepSfx.Length == 0)
+                return;
+
+            AudioClip clip = footstepSfx[Random.Range(0, footstepSfx.Length)];
+
+            if (clip == null)
+                return;
+
+            float oldPitch = sfxSource.pitch;
+            sfxSource.pitch = Random.Range(0.92f, 1.08f);
+            sfxSource.PlayOneShot(clip, footstepVolume);
+            sfxSource.pitch = oldPitch;
         }
 
-        public void PlayCompare()
-        {
-            PlaySfx(compareSfx);
-        }
-
-        public void PlaySwap()
-        {
-            PlaySfx(swapSfx);
-        }
-
-        public void PlayVictory()
-        {
-            PlaySfx(victorySfx);
-        }
-
-        public void PlayGameOver()
-        {
-            PlaySfx(gameOverSfx);
-        }
-
-        private void PlaySfx(AudioClip clip)
+        private void PlaySfx(AudioClip clip, float volume)
         {
             if (!SfxEnabled)
                 return;
@@ -172,21 +254,23 @@ namespace AlgoDungeon.Core
             if (sfxSource == null || clip == null)
                 return;
 
-            sfxSource.PlayOneShot(clip, sfxVolume);
+            sfxSource.PlayOneShot(clip, volume);
         }
 
-        private void HandleTilesCompared(int a, int b)
+        private void HandleCompared(int a, int b)
         {
             PlayCompare();
         }
 
-        private void HandleTilesSwapped(int a, int b)
+        private void HandleSwapped(int a, int b)
         {
             PlaySwap();
         }
 
         private void HandleRoomCompleted(int stars)
         {
+            LowerMusicForResult();
+
             if (stars <= 0)
                 PlayGameOver();
             else

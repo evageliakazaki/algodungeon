@@ -1,34 +1,49 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using AlgoDungeon.Core;
 
 namespace AlgoDungeon.UI
 {
     public class AlgorithmSelectController : MonoBehaviour
     {
         [Header("Scene Names")]
+        [SerializeField] private string sortOrderSelectScene = "SortOrderSelect";
         [SerializeField] private string mainMenuScene = "MainMenu";
-        [SerializeField] private string selectionLevelSelectScene = "SelectionLevelSelect";
-        [SerializeField] private string bubbleLevelSelectScene = "BubbleLevelSelect";
-        [SerializeField] private string insertionLevelSelectScene = "InsertionLevelSelect";
+
+        private const string SelectedAlgorithmKey = "SelectedAlgorithm";
 
         public void PlaySelectionSort()
         {
-            SceneManager.LoadScene(selectionLevelSelectScene);
+            ChooseAlgorithm("Selection");
         }
 
         public void PlayBubbleSort()
         {
-            SceneManager.LoadScene(bubbleLevelSelectScene);
+            ChooseAlgorithm("Bubble");
         }
 
         public void PlayInsertionSort()
         {
-            SceneManager.LoadScene(insertionLevelSelectScene);
+            ChooseAlgorithm("Insertion");
         }
 
         public void BackToMainMenu()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayBack();
+
             SceneManager.LoadScene(mainMenuScene);
+        }
+
+        private void ChooseAlgorithm(string algorithm)
+        {
+            PlayerPrefs.SetString(SelectedAlgorithmKey, algorithm);
+            PlayerPrefs.Save();
+
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayTransition();
+
+            SceneManager.LoadScene(sortOrderSelectScene);
         }
     }
 }

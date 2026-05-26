@@ -9,6 +9,9 @@ namespace AlgoDungeon.Sorting
         [SerializeField] private float swapAnimationDuration = 0.3f;
         [SerializeField] private int maxWrongMoves = 3;
 
+        [Header("Sort Order")]
+        [SerializeField] private bool descending = false;
+
         private int sortedBoundary = 1;
         private MonsterTile activeKey;
 
@@ -42,7 +45,7 @@ namespace AlgoDungeon.Sorting
             ResetAllStates();
             MarkSortedPrefix();
 
-            if (arrayManager.IsSorted())
+            if (IsCorrectlySorted())
             {
                 CompleteRoom();
                 return;
@@ -59,7 +62,7 @@ namespace AlgoDungeon.Sorting
             if (tile == null || arrayManager == null || arrayManager.Tiles == null)
                 return;
 
-            if (arrayManager.IsSorted())
+            if (IsCorrectlySorted())
             {
                 CompleteRoom();
                 return;
@@ -107,8 +110,6 @@ namespace AlgoDungeon.Sorting
             if (activeKey == null)
                 return;
 
-            // Αν ο παίκτης πατήσει ξανά το ήδη selected key, μην το μετράς λάθος.
-            // Απλά το κρατάμε selected και περιμένουμε τον αριστερό γείτονα.
             if (tile == activeKey)
             {
                 activeKey.SetState(TileState.Selected);
@@ -139,19 +140,50 @@ namespace AlgoDungeon.Sorting
             activeKey.SetState(TileState.Comparing);
             leftTile.SetState(TileState.Comparing);
 
-            if (activeKey.Value < leftTile.Value)
+            if (ShouldMoveLeft(activeKey.Value, leftTile.Value))
             {
                 SwapKeyLeft(leftIndex, keyIndex);
             }
             else
             {
-                // Σωστή σύγκριση χωρίς swap.
-                // Αυτό είναι σημαντικό για περιπτώσεις όπως 4 με 3.
-                Debug.Log($"Correct comparison. {activeKey.Value} is not smaller than {leftTile.Value}, so it stays in place.");
+                Debug.Log($"Correct comparison. {activeKey.Value} stays in place.");
 
                 isBusy = true;
                 Invoke(nameof(FinishPass), 0.35f);
             }
+        }
+
+        private bool ShouldMoveLeft(int keyValue, int leftValue)
+        {
+            if (descending)
+                return keyValue > leftValue;
+
+            return keyValue < leftValue;
+        }
+
+        private bool IsCorrectlySorted()
+        {
+            if (arrayManager == null || arrayManager.Tiles == null)
+                return false;
+
+            for (int i = 0; i < arrayManager.Tiles.Count - 1; i++)
+            {
+                int leftValue = arrayManager.Tiles[i].Value;
+                int rightValue = arrayManager.Tiles[i + 1].Value;
+
+                if (descending)
+                {
+                    if (leftValue < rightValue)
+                        return false;
+                }
+                else
+                {
+                    if (leftValue > rightValue)
+                        return false;
+                }
+            }
+
+            return true;
         }
 
         private void SwapKeyLeft(int leftIndex, int keyIndex)
@@ -180,7 +212,7 @@ namespace AlgoDungeon.Sorting
 
             ResetAllStates();
 
-            if (arrayManager.IsSorted())
+            if (IsCorrectlySorted())
             {
                 CompleteRoom();
                 return;
@@ -188,14 +220,12 @@ namespace AlgoDungeon.Sorting
 
             int keyIndex = activeKey.CurrentIndex;
 
-            // Αν το key έφτασε στην αρχή, το pass τελειώνει.
             if (keyIndex <= 0)
             {
                 FinishPass();
                 return;
             }
 
-            // Οπτικά: όσα είναι αριστερά από το key είναι προσωρινά sorted.
             MarkSortedUntil(keyIndex - 1);
 
             activeKey.SetState(TileState.Selected);
@@ -217,7 +247,7 @@ namespace AlgoDungeon.Sorting
             ResetAllStates();
             MarkSortedPrefix();
 
-            if (arrayManager.IsSorted())
+            if (IsCorrectlySorted())
             {
                 CompleteRoom();
                 return;
@@ -234,6 +264,9 @@ namespace AlgoDungeon.Sorting
 
         private void RegisterWrongMove(string message)
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayWrongMove();
+
             wrongMoves++;
 
             Debug.Log($"{message} Mistakes: {wrongMoves}/{maxWrongMoves}");
@@ -307,7 +340,7 @@ namespace AlgoDungeon.Sorting
 
             Debug.Log("Insertion Sort completed.");
 
-            CheckCompletion();
+            GameEvents.RoomCompleted(CalculateStars());
         }
 
         private void ResetAllStates()

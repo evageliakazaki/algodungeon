@@ -5,8 +5,12 @@ namespace AlgoDungeon.Sorting
 {
     public class BubbleSortRoom : SortingRoomBase
     {
+        [Header("Bubble Sort Settings")]
         [SerializeField] private float swapAnimationDuration = 0.3f;
         [SerializeField] private int maxWrongMoves = 3;
+
+        [Header("Sort Order")]
+        [SerializeField] private bool descending = false;
 
         private MonsterTile firstSelected;
         private int wrongMoves = 0;
@@ -20,7 +24,7 @@ namespace AlgoDungeon.Sorting
             wrongMoves = 0;
             roomEnded = false;
 
-            if (arrayManager != null && arrayManager.IsSorted())
+            if (arrayManager != null && IsCorrectlySorted())
             {
                 CompleteRoom();
             }
@@ -34,7 +38,7 @@ namespace AlgoDungeon.Sorting
             if (arrayManager == null)
                 return;
 
-            if (arrayManager.IsSorted())
+            if (IsCorrectlySorted())
             {
                 CompleteRoom();
                 return;
@@ -82,9 +86,12 @@ namespace AlgoDungeon.Sorting
             int leftIdx = Mathf.Min(idxA, idxB);
             int rightIdx = Mathf.Max(idxA, idxB);
 
+            int leftValue = arrayManager.Tiles[leftIdx].Value;
+            int rightValue = arrayManager.Tiles[rightIdx].Value;
+
             bool didSwap = false;
 
-            if (arrayManager.Tiles[leftIdx].Value > arrayManager.Tiles[rightIdx].Value)
+            if (ShouldSwap(leftValue, rightValue))
             {
                 arrayManager.SwapTiles(leftIdx, rightIdx);
                 didSwap = true;
@@ -100,8 +107,44 @@ namespace AlgoDungeon.Sorting
             Invoke(nameof(DelayedCheck), delay);
         }
 
+        private bool ShouldSwap(int leftValue, int rightValue)
+        {
+            if (descending)
+                return leftValue < rightValue;
+
+            return leftValue > rightValue;
+        }
+
+        private bool IsCorrectlySorted()
+        {
+            if (arrayManager == null || arrayManager.Tiles == null)
+                return false;
+
+            for (int i = 0; i < arrayManager.Tiles.Count - 1; i++)
+            {
+                int leftValue = arrayManager.Tiles[i].Value;
+                int rightValue = arrayManager.Tiles[i + 1].Value;
+
+                if (descending)
+                {
+                    if (leftValue < rightValue)
+                        return false;
+                }
+                else
+                {
+                    if (leftValue > rightValue)
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
         private void RegisterWrongMove(string message)
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayWrongMove();
+
             wrongMoves++;
 
             Debug.Log($"{message} Λάθη: {wrongMoves}/{maxWrongMoves}");
@@ -126,13 +169,10 @@ namespace AlgoDungeon.Sorting
 
             ResetComparingStates();
 
-            if (arrayManager != null && arrayManager.IsSorted())
+            if (IsCorrectlySorted())
             {
                 CompleteRoom();
-                return;
             }
-
-            CheckCompletion();
         }
 
         private void CompleteRoom()
@@ -151,7 +191,9 @@ namespace AlgoDungeon.Sorting
                 }
             }
 
-            CheckCompletion();
+            Debug.Log("Bubble Sort completed.");
+
+            GameEvents.RoomCompleted(CalculateStars());
         }
 
         private void ResetComparingStates()

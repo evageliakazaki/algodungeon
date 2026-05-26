@@ -8,9 +8,6 @@ namespace AlgoDungeon.UI
 {
     public class MainMenuController : MonoBehaviour
     {
-        private const string MusicEnabledKey = "MusicEnabled";
-        private const string SfxEnabledKey = "SfxEnabled";
-
         [Header("Scene Names")]
         [SerializeField] private string algorithmSelectScene = "AlgorithmSelect";
 
@@ -46,14 +43,15 @@ namespace AlgoDungeon.UI
         [SerializeField] private Button helpBookButton;
         [SerializeField] private Button closeHelpButton;
 
-        private bool musicEnabled;
-        private bool sfxEnabled;
+        [Header("Help Scroll - Optional")]
+        [SerializeField] private ScrollRect helpScrollRect;
+        [SerializeField] private float pageTurnCooldown = 0.35f;
+
+        private float lastPageTurnTime;
+        private float lastHelpScrollY;
 
         private void Start()
         {
-            musicEnabled = PlayerPrefs.GetInt(MusicEnabledKey, 1) == 1;
-            sfxEnabled = PlayerPrefs.GetInt(SfxEnabledKey, 1) == 1;
-
             ShowMainOnly();
 
             if (settingsGearButton != null)
@@ -83,30 +81,42 @@ namespace AlgoDungeon.UI
             if (closeHelpButton != null)
                 closeHelpButton.onClick.AddListener(CloseHelp);
 
+            if (helpScrollRect != null)
+            {
+                lastHelpScrollY = helpScrollRect.verticalNormalizedPosition;
+                helpScrollRect.onValueChanged.AddListener(OnHelpScrolled);
+            }
+
             RefreshSettingsVisuals();
-            ApplyAudioSettings();
         }
 
         public void Play()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayPlayStart();
+
             SceneManager.LoadScene(algorithmSelectScene);
         }
 
         public void ShowQuitConfirmation()
         {
+            PlayButtonClick();
+
             if (quitConfirmPanel != null)
                 quitConfirmPanel.SetActive(true);
         }
 
         public void HideQuitConfirmation()
         {
+            PlayBack();
+
             if (quitConfirmPanel != null)
                 quitConfirmPanel.SetActive(false);
         }
 
         public void ConfirmQuitGame()
         {
-            Debug.Log("Quit Game");
+            PlayBack();
 
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
@@ -117,6 +127,8 @@ namespace AlgoDungeon.UI
 
         private void OpenSettings()
         {
+            PlayGear();
+
             if (mainPanel != null)
                 mainPanel.SetActive(false);
 
@@ -131,15 +143,21 @@ namespace AlgoDungeon.UI
 
             if (resetConfirmPanel != null)
                 resetConfirmPanel.SetActive(false);
+
+            RefreshSettingsVisuals();
         }
 
         private void CloseSettings()
         {
+            PlayGear();
             ShowMainOnly();
         }
 
         private void OpenHelp()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayBookOpen();
+
             if (mainPanel != null)
                 mainPanel.SetActive(false);
 
@@ -154,10 +172,19 @@ namespace AlgoDungeon.UI
 
             if (helpPanel != null)
                 helpPanel.SetActive(true);
+
+            if (helpScrollRect != null)
+            {
+                helpScrollRect.verticalNormalizedPosition = 1f;
+                lastHelpScrollY = helpScrollRect.verticalNormalizedPosition;
+            }
         }
 
         private void CloseHelp()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayBookClose();
+
             ShowMainOnly();
         }
 
@@ -181,50 +208,59 @@ namespace AlgoDungeon.UI
 
         private void ToggleMusic()
         {
-            musicEnabled = !musicEnabled;
+            PlayButtonClick();
 
-            PlayerPrefs.SetInt(MusicEnabledKey, musicEnabled ? 1 : 0);
-            PlayerPrefs.Save();
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.ToggleMusic();
 
             RefreshSettingsVisuals();
-            ApplyAudioSettings();
         }
 
         private void ToggleSfx()
         {
-            sfxEnabled = !sfxEnabled;
-
-            PlayerPrefs.SetInt(SfxEnabledKey, sfxEnabled ? 1 : 0);
-            PlayerPrefs.Save();
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.ToggleSfx();
 
             RefreshSettingsVisuals();
-            ApplyAudioSettings();
         }
 
         private void OpenResetConfirmation()
         {
+            PlayButtonClick();
+
             if (resetConfirmPanel != null)
                 resetConfirmPanel.SetActive(true);
         }
 
         private void HideResetConfirmation()
         {
+            PlayBack();
+
             if (resetConfirmPanel != null)
                 resetConfirmPanel.SetActive(false);
         }
 
         private void ConfirmResetProgress()
         {
+            PlayButtonClick();
+
             GameProgressManager.ResetProgress();
 
             if (resetConfirmPanel != null)
                 resetConfirmPanel.SetActive(false);
-
-            Debug.Log("Progress reset from Main Menu.");
         }
 
         private void RefreshSettingsVisuals()
         {
+            bool musicEnabled = true;
+            bool sfxEnabled = true;
+
+            if (AudioManager.Instance != null)
+            {
+                musicEnabled = AudioManager.Instance.MusicEnabled;
+                sfxEnabled = AudioManager.Instance.SfxEnabled;
+            }
+
             if (musicButtonText != null)
                 musicButtonText.text = musicEnabled ? "Music: ON" : "Music: OFF";
 
@@ -238,19 +274,42 @@ namespace AlgoDungeon.UI
                 sfxOffSlash.SetActive(!sfxEnabled);
         }
 
-        private void ApplyAudioSettings()
+        private void OnHelpScrolled(Vector2 scrollPosition)
         {
-            AudioListener.volume = (musicEnabled || sfxEnabled) ? 1f : 0f;
+            if (helpPanel == null || !helpPanel.activeInHierarchy)
+                return;
+
+            if (Time.time - lastPageTurnTime < pageTurnCooldown)
+                return;
+
+            float currentY = scrollPosition.y;
+
+            if (Mathf.Abs(currentY - lastHelpScrollY) > 0.08f)
+            {
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlayPageTurn();
+
+                lastPageTurnTime = Time.time;
+                lastHelpScrollY = currentY;
+            }
         }
 
-        public static bool IsMusicEnabled()
+        private void PlayButtonClick()
         {
-            return PlayerPrefs.GetInt(MusicEnabledKey, 1) == 1;
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayButtonClick();
         }
 
-        public static bool IsSfxEnabled()
+        private void PlayBack()
         {
-            return PlayerPrefs.GetInt(SfxEnabledKey, 1) == 1;
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayBack();
+        }
+
+        private void PlayGear()
+        {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayGear();
         }
     }
 }

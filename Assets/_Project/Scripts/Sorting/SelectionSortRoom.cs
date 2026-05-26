@@ -5,8 +5,12 @@ namespace AlgoDungeon.Sorting
 {
     public class SelectionSortRoom : SortingRoomBase
     {
+        [Header("Selection Sort Settings")]
         [SerializeField] private float swapAnimationDuration = 0.3f;
         [SerializeField] private int maxWrongMoves = 3;
+
+        [Header("Sort Order")]
+        [SerializeField] private bool descending = false;
 
         private MonsterTile firstSelected;
         private int currentPosition = 0;
@@ -18,14 +22,17 @@ namespace AlgoDungeon.Sorting
             if (roomEnded)
                 return;
 
-            if (arrayManager == null)
+            if (arrayManager == null || arrayManager.Tiles == null)
                 return;
 
-            if (arrayManager.IsSorted())
+            if (IsCorrectlySorted())
             {
-                CheckCompletion();
+                CompleteRoom();
                 return;
-            }                
+            }
+
+            if (tile == null)
+                return;
 
             if (firstSelected == null)
             {
@@ -63,23 +70,25 @@ namespace AlgoDungeon.Sorting
             firstSelected.SetState(TileState.Comparing);
             tile.SetState(TileState.Comparing);
 
-            int minIndex = FindMinIndexFrom(currentPosition);
+            int targetIndex = FindTargetIndexFrom(currentPosition);
 
-            if (chosenIndex == minIndex)
+            if (chosenIndex == targetIndex)
             {
-                Debug.Log("Σωστή επιλογή minimum!");
+                Debug.Log(descending ? "Σωστή επιλογή maximum!" : "Σωστή επιλογή minimum!");
 
-                if (currentPosition != minIndex)
+                if (currentPosition != targetIndex)
                 {
-                    arrayManager.SwapTiles(currentPosition, minIndex);
+                    arrayManager.SwapTiles(currentPosition, targetIndex);
                 }
 
                 currentPosition++;
             }
             else
             {
+                string targetWord = descending ? "μεγαλύτερο" : "μικρότερο";
+
                 RegisterWrongMove(
-                    $"Λάθος επιλογή! Το μικρότερο στοιχείο είναι στη θέση {minIndex}, όχι στη θέση {chosenIndex}."
+                    $"Λάθος επιλογή! Το {targetWord} στοιχείο είναι στη θέση {targetIndex}, όχι στη θέση {chosenIndex}."
                 );
             }
 
@@ -88,23 +97,60 @@ namespace AlgoDungeon.Sorting
             Invoke(nameof(DelayedCheck), swapAnimationDuration + 0.05f);
         }
 
-        private int FindMinIndexFrom(int startIndex)
+        private int FindTargetIndexFrom(int startIndex)
         {
-            int minIndex = startIndex;
+            int targetIndex = startIndex;
 
             for (int i = startIndex + 1; i < arrayManager.Tiles.Count; i++)
             {
-                if (arrayManager.Tiles[i].Value < arrayManager.Tiles[minIndex].Value)
+                int candidateValue = arrayManager.Tiles[i].Value;
+                int targetValue = arrayManager.Tiles[targetIndex].Value;
+
+                if (descending)
                 {
-                    minIndex = i;
+                    if (candidateValue > targetValue)
+                        targetIndex = i;
+                }
+                else
+                {
+                    if (candidateValue < targetValue)
+                        targetIndex = i;
                 }
             }
 
-            return minIndex;
+            return targetIndex;
+        }
+
+        private bool IsCorrectlySorted()
+        {
+            if (arrayManager == null || arrayManager.Tiles == null)
+                return false;
+
+            for (int i = 0; i < arrayManager.Tiles.Count - 1; i++)
+            {
+                int leftValue = arrayManager.Tiles[i].Value;
+                int rightValue = arrayManager.Tiles[i + 1].Value;
+
+                if (descending)
+                {
+                    if (leftValue < rightValue)
+                        return false;
+                }
+                else
+                {
+                    if (leftValue > rightValue)
+                        return false;
+                }
+            }
+
+            return true;
         }
 
         private void RegisterWrongMove(string message)
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayWrongMove();
+
             wrongMoves++;
 
             Debug.Log($"{message} Λάθη: {wrongMoves}/{maxWrongMoves}");
@@ -126,11 +172,38 @@ namespace AlgoDungeon.Sorting
                 return;
 
             ResetStates();
-            CheckCompletion();
+
+            if (IsCorrectlySorted())
+            {
+                CompleteRoom();
+                return;
+            }
+        }
+
+        private void CompleteRoom()
+        {
+            if (roomEnded)
+                return;
+
+            roomEnded = true;
+            firstSelected = null;
+
+            if (arrayManager != null && arrayManager.Tiles != null)
+            {
+                foreach (var tile in arrayManager.Tiles)
+                    tile.SetState(TileState.Sorted);
+            }
+
+            Debug.Log("Selection Sort completed.");
+
+            GameEvents.RoomCompleted(CalculateStars());
         }
 
         private void ResetStates()
         {
+            if (arrayManager == null || arrayManager.Tiles == null)
+                return;
+
             foreach (var t in arrayManager.Tiles)
             {
                 if (t.GetState() != TileState.Sorted)

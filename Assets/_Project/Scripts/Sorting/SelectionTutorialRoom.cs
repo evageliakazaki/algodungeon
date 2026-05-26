@@ -337,6 +337,9 @@ namespace AlgoDungeon.Sorting
 
         public void StartDungeon()
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlayPlayStart();
+
             SceneManager.LoadScene(firstSelectionLevel);
         }
     }
