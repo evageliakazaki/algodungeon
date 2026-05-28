@@ -58,13 +58,9 @@ namespace AlgoDungeon.Sorting
             }
 
             if (activeKey == null)
-            {
                 TrySelectKey(tile);
-            }
             else
-            {
                 TryCompareWithLeft(tile);
-            }
         }
 
         private void TrySelectKey(MonsterTile tile)
@@ -79,7 +75,12 @@ namespace AlgoDungeon.Sorting
 
             if (tile != expectedKey)
             {
-                SetFeedback($"Select {expectedKey.Value}.");
+                SetFeedback(
+                    T(
+                        $"Select {expectedKey.Value}.",
+                        $"Επίλεξε το {expectedKey.Value}."
+                    )
+                );
                 return;
             }
 
@@ -91,13 +92,20 @@ namespace AlgoDungeon.Sorting
             activeKey.SetState(TileState.Selected);
 
             SetInstruction(
-                "Good!\n\n" +
-                "In Descending Insertion Sort, the selected key moves left\n" +
-                "while it is bigger than the monster on its left.\n\n" +
-                $"Now compare {activeKey.Value} with the monster on its left."
+                T(
+                    "Good!\n\n" +
+                    "In Descending Insertion Sort, the selected key moves left\n" +
+                    "while it is bigger than the monster on its left.\n\n" +
+                    $"Now compare {activeKey.Value} with the monster on its left.",
+
+                    "Ωραία!\n\n" +
+                    "Στη φθίνουσα Insertion Sort, το επιλεγμένο κλειδί μετακινείται αριστερά\n" +
+                    "όσο είναι μεγαλύτερο από το τέρας στα αριστερά του.\n\n" +
+                    $"Τώρα σύγκρινε το {activeKey.Value} με το τέρας στα αριστερά του."
+                )
             );
 
-            SetFeedback("Correct!");
+            SetFeedback(T("Correct!", "Σωστά!"));
         }
 
         private void TryCompareWithLeft(MonsterTile tile)
@@ -107,7 +115,12 @@ namespace AlgoDungeon.Sorting
 
             if (tile == activeKey)
             {
-                SetFeedback("Select the monster on the left.");
+                SetFeedback(
+                    T(
+                        "Select the monster on the left.",
+                        "Επίλεξε το τέρας στα αριστερά."
+                    )
+                );
                 return;
             }
 
@@ -124,7 +137,12 @@ namespace AlgoDungeon.Sorting
 
             if (tile != leftTile)
             {
-                SetFeedback($"Select {leftTile.Value}.");
+                SetFeedback(
+                    T(
+                        $"Select {leftTile.Value}.",
+                        $"Επίλεξε το {leftTile.Value}."
+                    )
+                );
                 return;
             }
 
@@ -135,12 +153,12 @@ namespace AlgoDungeon.Sorting
 
             if (activeKey.Value > leftTile.Value)
             {
-                SetFeedback("Correct swap!");
+                SetFeedback(T("Correct swap!", "Σωστή ανταλλαγή!"));
                 SwapKeyLeft(leftIndex, keyIndex);
             }
             else
             {
-                SetFeedback("No swap needed.");
+                SetFeedback(T("No swap needed.", "Δεν χρειάζεται ανταλλαγή."));
                 waiting = true;
                 Invoke(nameof(FinishPass), 0.5f);
             }
@@ -180,23 +198,27 @@ namespace AlgoDungeon.Sorting
 
             MonsterTile leftTile = arrayManager.Tiles[keyIndex - 1];
 
-            // Αν χρειάζεται κι άλλο swap προς τα αριστερά, κρατάμε το ίδιο key selected.
             if (activeKey.Value > leftTile.Value)
             {
                 MarkSortedUntil(keyIndex - 1);
                 activeKey.SetState(TileState.Selected);
 
                 SetInstruction(
-                    "Great! The key moved left.\n\n" +
-                    "It may still need to move further left.\n\n" +
-                    $"Now compare {activeKey.Value} with {leftTile.Value}."
+                    T(
+                        "Great! The key moved left.\n\n" +
+                        "It may still need to move further left.\n\n" +
+                        $"Now compare {activeKey.Value} with {leftTile.Value}.",
+
+                        "Τέλεια! Το κλειδί μετακινήθηκε αριστερά.\n\n" +
+                        "Ίσως χρειάζεται να μετακινηθεί ακόμα πιο αριστερά.\n\n" +
+                        $"Τώρα σύγκρινε το {activeKey.Value} με το {leftTile.Value}."
+                    )
                 );
 
                 SetFeedback("");
                 return;
             }
 
-            // Αν δεν χρειάζεται άλλο swap, το pass τελειώνει.
             FinishPass();
         }
 
@@ -242,11 +264,19 @@ namespace AlgoDungeon.Sorting
             MonsterTile nextKey = arrayManager.Tiles[sortedBoundary];
 
             SetInstruction(
-                "Descending Insertion Sort:\n\n" +
-                "1. The left part is already sorted.\n" +
-                "2. Select the first unsorted monster as the key.\n" +
-                "3. Move it left while it is bigger than its left neighbor.\n\n" +
-                $"Move to {nextKey.Value} and press E."
+                T(
+                    "Descending Insertion Sort:\n\n" +
+                    "1. The left part is already sorted.\n" +
+                    "2. Select the first unsorted monster as the key.\n" +
+                    "3. Move it left while it is bigger than its left neighbor.\n\n" +
+                    $"Move to {nextKey.Value} and press E.",
+
+                    "Φθίνουσα Insertion Sort:\n\n" +
+                    "1. Το αριστερό τμήμα είναι ήδη ταξινομημένο.\n" +
+                    "2. Επίλεξε το πρώτο μη ταξινομημένο τέρας ως κλειδί.\n" +
+                    "3. Μετακίνησέ το αριστερά όσο είναι μεγαλύτερο από τον αριστερό γείτονά του.\n\n" +
+                    $"Πήγαινε στο {nextKey.Value} και πάτησε E."
+                )
             );
 
             SetFeedback("");
@@ -279,14 +309,22 @@ namespace AlgoDungeon.Sorting
             }
 
             SetInstruction(
-                "Excellent!\n\n" +
-                "You sorted the monsters using Descending Insertion Sort:\n\n" +
-                "1. Select the first unsorted monster.\n" +
-                "2. Compare it with the monster on its left.\n" +
-                "3. Move it left while it is bigger."
+                T(
+                    "Excellent!\n\n" +
+                    "You sorted the monsters using Descending Insertion Sort:\n\n" +
+                    "1. Select the first unsorted monster.\n" +
+                    "2. Compare it with the monster on its left.\n" +
+                    "3. Move it left while it is bigger.",
+
+                    "Εξαιρετικά!\n\n" +
+                    "Ταξινόμησες τα τέρατα με φθίνουσα Insertion Sort:\n\n" +
+                    "1. Επίλεξε το πρώτο μη ταξινομημένο τέρας.\n" +
+                    "2. Σύγκρινέ το με το τέρας στα αριστερά του.\n" +
+                    "3. Μετακίνησέ το αριστερά όσο είναι μεγαλύτερο."
+                )
             );
 
-            SetFeedback("You are ready!");
+            SetFeedback(T("You are ready!", "Είσαι έτοιμος/η!"));
 
             if (startButton != null)
                 startButton.gameObject.SetActive(true);
@@ -330,6 +368,16 @@ namespace AlgoDungeon.Sorting
         {
             if (feedbackText != null)
                 feedbackText.text = message;
+        }
+
+        private bool IsGreek()
+        {
+            return LanguageManager.Instance != null && LanguageManager.Instance.IsGreek();
+        }
+
+        private string T(string english, string greek)
+        {
+            return IsGreek() ? greek : english;
         }
 
         public void StartDungeon()

@@ -422,6 +422,7 @@ GameObject:
   - component: {fileID: 42285567}
   - component: {fileID: 42285569}
   - component: {fileID: 42285568}
+  - component: {fileID: 42285570}
   m_Layer: 5
   m_Name: confirm
   m_TagString: Untagged
@@ -548,6 +549,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 42285566}
   m_CullTransparentMesh: 1
+--- !u!114 &42285570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 42285566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: YES, RESET
+  greekText: "\u039D\u0391\u0399"
 --- !u!1 &48369355
 GameObject:
   m_ObjectHideFlags: 0
@@ -838,6 +853,7 @@ GameObject:
   - component: {fileID: 141510701}
   - component: {fileID: 141510703}
   - component: {fileID: 141510702}
+  - component: {fileID: 141510704}
   m_Layer: 5
   m_Name: cancel
   m_TagString: Untagged
@@ -964,6 +980,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 141510700}
   m_CullTransparentMesh: 1
+--- !u!114 &141510704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141510700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: CANCEL
+  greekText: "\u0391\u039A\u03A5\u03A1\u039F"
 --- !u!1 &162236816
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251,6 +1281,7 @@ GameObject:
   - component: {fileID: 289579032}
   - component: {fileID: 289579034}
   - component: {fileID: 289579033}
+  - component: {fileID: 289579035}
   m_Layer: 5
   m_Name: ResetConfirmText
   m_TagString: Untagged
@@ -1379,6 +1410,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 289579031}
   m_CullTransparentMesh: 1
+--- !u!114 &289579035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 289579031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: 'Reset all progress?
+
+    This cannot be undone.'
+  greekText: "\u0395\u03C0\u03B1\u03BD\u03B1\u03C6\u03BF\u03C1\u03AC \u03C0\u03C1\u03BF\u03CC\u03B4\u03BF\u03C5;\n\u0394\u03B5\u03BD
+    \u03BC\u03C0\u03BF\u03C1\u03B5\u03AF \u03BD\u03B1 \u03B1\u03BD\u03B1\u03B9\u03C1\u03B5\u03B8\u03B5\u03AF."
 --- !u!1 &312098840
 GameObject:
   m_ObjectHideFlags: 0
@@ -1753,6 +1801,7 @@ GameObject:
   - component: {fileID: 430869054}
   - component: {fileID: 430869056}
   - component: {fileID: 430869055}
+  - component: {fileID: 430869057}
   m_Layer: 5
   m_Name: Cancel
   m_TagString: Untagged
@@ -1879,6 +1928,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 430869053}
   m_CullTransparentMesh: 1
+--- !u!114 &430869057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430869053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: NO
+  greekText: "\u039F\u03A7\u0399"
 --- !u!1 &441353218
 GameObject:
   m_ObjectHideFlags: 0
@@ -2193,6 +2256,7 @@ GameObject:
   - component: {fileID: 529482881}
   - component: {fileID: 529482883}
   - component: {fileID: 529482882}
+  - component: {fileID: 529482884}
   m_Layer: 5
   m_Name: QuitConfirmText
   m_TagString: Untagged
@@ -2319,6 +2383,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 529482880}
   m_CullTransparentMesh: 1
+--- !u!114 &529482884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529482880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: Are you sure you want to quit?
+  greekText: "\u0398\u03AD\u03BB\u03B5\u03B9\u03C2 \u03C3\u03AF\u03B3\u03BF\u03C5\u03C1\u03B1
+    \u03BD\u03B1 \u03B2\u03B3\u03B5\u03B9\u03C2;"
 --- !u!1 &581311627
 GameObject:
   m_ObjectHideFlags: 0
@@ -2405,6 +2484,7 @@ GameObject:
   - component: {fileID: 599104004}
   - component: {fileID: 599104006}
   - component: {fileID: 599104005}
+  - component: {fileID: 599104007}
   m_Layer: 5
   m_Name: SubtitleText H
   m_TagString: Untagged
@@ -2531,6 +2611,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 599104003}
   m_CullTransparentMesh: 1
+--- !u!114 &599104007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599104003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: Sort monsters. Learn algorithms. Clear the dungeon.
+  greekText: "\u03A4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B5 \u03C4\u03AD\u03C1\u03B1\u03C4\u03B1.
+    \u039C\u03AC\u03B8\u03B5 \u03B1\u03BB\u03B3\u03BF\u03C1\u03AF\u03B8\u03BC\u03BF\u03C5\u03C2.
+    \u039A\u03B1\u03B8\u03AC\u03C1\u03B9\u03C3\u03B5 \u03C4\u03BF dungeon."
 --- !u!1 &599377194
 GameObject:
   m_ObjectHideFlags: 0
@@ -2683,6 +2779,143 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 599377194}
+  m_CullTransparentMesh: 1
+--- !u!1 &605193239
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 605193240}
+  - component: {fileID: 605193242}
+  - component: {fileID: 605193241}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &605193240
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605193239}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 681077415}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &605193241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605193239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: EN
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4281479730
+  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 24
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &605193242
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605193239}
   m_CullTransparentMesh: 1
 --- !u!1 &618545642
 GameObject:
@@ -2909,6 +3142,142 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 673495266}
   m_CullTransparentMesh: 1
+--- !u!1 &681077414
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 681077415}
+  - component: {fileID: 681077418}
+  - component: {fileID: 681077417}
+  - component: {fileID: 681077416}
+  - component: {fileID: 681077419}
+  m_Layer: 5
+  m_Name: LanguageButton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &681077415
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681077414}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 605193240}
+  m_Father: {fileID: 1935176756}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 680, y: 345}
+  m_SizeDelta: {x: 80, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &681077416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681077414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 681077417}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &681077417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681077414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.8235295, g: 0.61960787, b: 0.1254902, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &681077418
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681077414}
+  m_CullTransparentMesh: 1
+--- !u!114 &681077419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 681077414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9eaa3bfe1e4eff46b69b62b1bc6a6d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LanguageButtonController
+  languageButton: {fileID: 681077416}
+  buttonText: {fileID: 605193241}
 --- !u!1 &778787339
 GameObject:
   m_ObjectHideFlags: 0
@@ -3521,6 +3890,7 @@ GameObject:
   - component: {fileID: 895628493}
   - component: {fileID: 895628495}
   - component: {fileID: 895628494}
+  - component: {fileID: 895628496}
   m_Layer: 5
   m_Name: reset
   m_TagString: Untagged
@@ -3647,6 +4017,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 895628492}
   m_CullTransparentMesh: 1
+--- !u!114 &895628496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895628492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: Reset Progress
+  greekText: "\u0395\u03C0\u03B1\u03BD\u03B1\u03C6\u03BF\u03C1\u03AC \u03A0\u03C1\u03BF\u03CC\u03B4\u03BF\u03C5"
 --- !u!1 &939969283
 GameObject:
   m_ObjectHideFlags: 0
@@ -3961,7 +4345,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 1000}
+  m_SizeDelta: {x: 0, y: 1500}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1138739013
 GameObject:
@@ -4446,6 +4830,7 @@ GameObject:
   - component: {fileID: 1414730685}
   - component: {fileID: 1414730687}
   - component: {fileID: 1414730686}
+  - component: {fileID: 1414730688}
   m_Layer: 5
   m_Name: quitText
   m_TagString: Untagged
@@ -4572,6 +4957,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1414730684}
   m_CullTransparentMesh: 1
+--- !u!114 &1414730688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414730684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: QUIT
+  greekText: "\u0395\u039E\u039F\u0394\u039F\u03A3"
 --- !u!1 &1514284461
 GameObject:
   m_ObjectHideFlags: 0
@@ -4716,6 +5115,7 @@ GameObject:
   - component: {fileID: 1521706198}
   - component: {fileID: 1521706200}
   - component: {fileID: 1521706199}
+  - component: {fileID: 1521706201}
   m_Layer: 5
   m_Name: playText
   m_TagString: Untagged
@@ -4842,6 +5242,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1521706197}
   m_CullTransparentMesh: 1
+--- !u!114 &1521706201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521706197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: PLAY
+  greekText: "\u03A0\u0391\u0399\u039E\u0395"
 --- !u!1 &1528310785
 GameObject:
   m_ObjectHideFlags: 0
@@ -4931,6 +5345,7 @@ GameObject:
   - component: {fileID: 1535550070}
   - component: {fileID: 1535550072}
   - component: {fileID: 1535550071}
+  - component: {fileID: 1535550073}
   m_Layer: 5
   m_Name: SettingsTitleText
   m_TagString: Untagged
@@ -5057,6 +5472,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1535550069}
   m_CullTransparentMesh: 1
+--- !u!114 &1535550073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1535550069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: Settings
+  greekText: "\u03A1\u03C5\u03B8\u03BC\u03AF\u03C3\u03B5\u03B9\u03C2"
 --- !u!1 &1538388645
 GameObject:
   m_ObjectHideFlags: 0
@@ -5208,6 +5637,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1541980727}
   m_CullTransparentMesh: 1
+--- !u!1 &1599840742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1599840744}
+  - component: {fileID: 1599840743}
+  m_Layer: 0
+  m_Name: LanguageManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1599840743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599840742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 524434878c33d974f8f4552a3b70b3b9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.Core.LanguageManager
+  defaultLanguage: 0
+--- !u!4 &1599840744
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1599840742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1618264638
 GameObject:
   m_ObjectHideFlags: 0
@@ -5666,6 +6140,7 @@ GameObject:
   - component: {fileID: 1740502989}
   - component: {fileID: 1740502991}
   - component: {fileID: 1740502990}
+  - component: {fileID: 1740502992}
   m_Layer: 5
   m_Name: HelpText
   m_TagString: Untagged
@@ -5715,26 +6190,39 @@ MonoBehaviour:
   m_text: 'Move with W A S D or the Arrow Keys.
 
 
-
-    Press E near a monster to
-    select it.
-
+    Press E near a monster to select
+    it.
 
 
-    Your goal is to sort the monsters from the smallest number
-    to the largest number.
+    After choosing an algorithm, choose the sorting order:
+
+
+    Ascending
+    Order:
+
+    Sort the monsters from the smallest number to the largest number.
+
+
+    Descending
+    Order:
+
+    Sort the monsters from the largest number to the smallest number.
 
 
 
-    Selection Sort:
+    Selection
+    Sort:
 
-    1. Select the first unsorted
-    monster.
+    1. Select the first unsorted monster.
 
-    2. Select the smallest monster in the unsorted part.
+    2. For Ascending Order,
+    select the smallest monster in the unsorted part.
 
-    3. Swap
-    them.
+    3. For Descending Order,
+    select the largest monster in the unsorted part.
+
+    4. Swap it with the first
+    unsorted monster.
 
 
 
@@ -5742,34 +6230,44 @@ MonoBehaviour:
 
     1. Compare two adjacent monsters.
 
-    2. If the
-    left monster is bigger than the right monster, swap them.
+    2.
+    For Ascending Order, if the left monster is bigger than the right monster, swap
+    them.
 
-    3. Continue comparing
-    adjacent monsters until the row is sorted.
+    3. For Descending Order, if the left monster is smaller than the right
+    monster, swap them.
+
+    4. Continue comparing adjacent monsters until the row
+    is sorted.
 
 
 
     Insertion Sort:
 
-    1. The
-    first monster is considered already sorted.
+    1. The first monster is considered already
+    sorted.
 
-    2. Select the first unsorted
-    monster. This monster is the key.
+    2. Select the first unsorted monster. This monster is the key.
 
-    3. Compare the key with the monster on
-    its left.
+    3.
+    Compare the key with the monster on its left.
 
-    4. If the key is smaller, swap it left.
+    4. For Ascending Order, if
+    the key is smaller, swap it left.
 
-    5. Keep moving the
-    key left until it reaches the correct position.
+    5. For Descending Order, if the key is
+    bigger, swap it left.
+
+    6. Keep moving the key left until it reaches the correct
+    position.
 
 
 
-    3 mistakes means Game
-    Over.'
+    3 mistakes means Game Over.
+
+
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5849,6 +6347,171 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1740502988}
   m_CullTransparentMesh: 1
+--- !u!114 &1740502992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1740502988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: 'Move with W A S D or the Arrow Keys.
+
+
+
+    Press E near a monster
+    to select it.
+
+
+
+    After choosing an algorithm, choose the sorting order:
+
+
+
+    Ascending
+    Order:
+
+    Sort the monsters from the smallest number to the largest number.
+
+
+
+    Descending
+    Order:
+
+    Sort the monsters from the largest number to the smallest number.
+
+
+
+
+
+    Selection
+    Sort:
+
+    1. Select the first unsorted monster.
+
+    2. For Ascending Order,
+    select the smallest monster in the unsorted part.
+
+    3. For Descending Order,
+    select the largest monster in the unsorted part.
+
+    4. Swap it with the first
+    unsorted monster.
+
+
+
+
+
+    Bubble Sort:
+
+    1. Compare two adjacent monsters.
+
+    2.
+    For Ascending Order, if the left monster is bigger than the right monster, swap
+    them.
+
+    3. For Descending Order, if the left monster is smaller than the right
+    monster, swap them.
+
+    4. Continue comparing adjacent monsters until the row
+    is sorted.
+
+
+
+
+
+    Insertion Sort:
+
+    1. The first monster is considered already
+    sorted.
+
+    2. Select the first unsorted monster. This monster is the key.
+
+    3.
+    Compare the key with the monster on its left.
+
+    4. For Ascending Order, if
+    the key is smaller, swap it left.
+
+    5. For Descending Order, if the key is
+    bigger, swap it left.
+
+    6. Keep moving the key left until it reaches the correct
+    position.
+
+
+
+
+
+    3 mistakes means Game Over.'
+  greekText: "\u039C\u03B5\u03C4\u03B1\u03BA\u03B9\u03BD\u03AE\u03C3\u03BF\u03C5
+    \u03BC\u03B5 W A S D \u03AE \u03BC\u03B5 \u03C4\u03B1 \u03B2\u03B5\u03BB\u03AC\u03BA\u03B9\u03B1.\r\n\r\n\u03A0\u03AC\u03C4\u03B7\u03C3\u03B5
+    E \u03BA\u03BF\u03BD\u03C4\u03AC \u03C3\u03B5 \u03AD\u03BD\u03B1 \u03C4\u03AD\u03C1\u03B1\u03C2
+    \u03B3\u03B9\u03B1 \u03BD\u03B1 \u03C4\u03BF \u03B5\u03C0\u03B9\u03BB\u03AD\u03BE\u03B5\u03B9\u03C2.\r\n\r\n\u0391\u03C6\u03BF\u03CD
+    \u03B5\u03C0\u03B9\u03BB\u03AD\u03BE\u03B5\u03B9\u03C2 \u03B1\u03BB\u03B3\u03CC\u03C1\u03B9\u03B8\u03BC\u03BF,
+    \u03B4\u03B9\u03AC\u03BB\u03B5\u03BE\u03B5 \u03C3\u03B5\u03B9\u03C1\u03AC \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7\u03C2:\r\n\r\n\u0391\u03CD\u03BE\u03BF\u03C5\u03C3\u03B1
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7:\r\n\u03A4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B5
+    \u03C4\u03B1 \u03C4\u03AD\u03C1\u03B1\u03C4\u03B1 \u03B1\u03C0\u03CC \u03C4\u03BF\u03BD
+    \u03BC\u03B9\u03BA\u03C1\u03CC\u03C4\u03B5\u03C1\u03BF \u03B1\u03C1\u03B9\u03B8\u03BC\u03CC
+    \u03C0\u03C1\u03BF\u03C2 \u03C4\u03BF\u03BD \u03BC\u03B5\u03B3\u03B1\u03BB\u03CD\u03C4\u03B5\u03C1\u03BF.\r\n\r\n\u03A6\u03B8\u03AF\u03BD\u03BF\u03C5\u03C3\u03B1
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7:\r\n\u03A4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B5
+    \u03C4\u03B1 \u03C4\u03AD\u03C1\u03B1\u03C4\u03B1 \u03B1\u03C0\u03CC \u03C4\u03BF\u03BD
+    \u03BC\u03B5\u03B3\u03B1\u03BB\u03CD\u03C4\u03B5\u03C1\u03BF \u03B1\u03C1\u03B9\u03B8\u03BC\u03CC
+    \u03C0\u03C1\u03BF\u03C2 \u03C4\u03BF\u03BD \u03BC\u03B9\u03BA\u03C1\u03CC\u03C4\u03B5\u03C1\u03BF.\r\n\r\n\r\nSelection
+    Sort:\r\n1. \u0395\u03C0\u03AF\u03BB\u03B5\u03BE\u03B5 \u03C4\u03BF \u03C0\u03C1\u03CE\u03C4\u03BF
+    \u03BC\u03B7 \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03BC\u03AD\u03BD\u03BF
+    \u03C4\u03AD\u03C1\u03B1\u03C2.\r\n2. \u0393\u03B9\u03B1 \u03B1\u03CD\u03BE\u03BF\u03C5\u03C3\u03B1
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7, \u03B5\u03C0\u03AF\u03BB\u03B5\u03BE\u03B5
+    \u03C4\u03BF \u03BC\u03B9\u03BA\u03C1\u03CC\u03C4\u03B5\u03C1\u03BF \u03C4\u03AD\u03C1\u03B1\u03C2
+    \u03C3\u03C4\u03BF \u03BC\u03B7 \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03BC\u03AD\u03BD\u03BF
+    \u03C4\u03BC\u03AE\u03BC\u03B1.\r\n3. \u0393\u03B9\u03B1 \u03C6\u03B8\u03AF\u03BD\u03BF\u03C5\u03C3\u03B1
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7, \u03B5\u03C0\u03AF\u03BB\u03B5\u03BE\u03B5
+    \u03C4\u03BF \u03BC\u03B5\u03B3\u03B1\u03BB\u03CD\u03C4\u03B5\u03C1\u03BF \u03C4\u03AD\u03C1\u03B1\u03C2
+    \u03C3\u03C4\u03BF \u03BC\u03B7 \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03BC\u03AD\u03BD\u03BF
+    \u03C4\u03BC\u03AE\u03BC\u03B1.\r\n4. \u0391\u03BD\u03C4\u03AC\u03BB\u03BB\u03B1\u03BE\u03AD
+    \u03C4\u03BF \u03BC\u03B5 \u03C4\u03BF \u03C0\u03C1\u03CE\u03C4\u03BF \u03BC\u03B7
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03BC\u03AD\u03BD\u03BF \u03C4\u03AD\u03C1\u03B1\u03C2.\r\n\r\n\r\nBubble
+    Sort:\r\n1. \u03A3\u03CD\u03B3\u03BA\u03C1\u03B9\u03BD\u03B5 \u03B4\u03CD\u03BF
+    \u03B3\u03B5\u03B9\u03C4\u03BF\u03BD\u03B9\u03BA\u03AC \u03C4\u03AD\u03C1\u03B1\u03C4\u03B1.\r\n2.
+    \u0393\u03B9\u03B1 \u03B1\u03CD\u03BE\u03BF\u03C5\u03C3\u03B1 \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7,
+    \u03B1\u03BD \u03C4\u03BF \u03B1\u03C1\u03B9\u03C3\u03C4\u03B5\u03C1\u03CC \u03C4\u03AD\u03C1\u03B1\u03C2
+    \u03B5\u03AF\u03BD\u03B1\u03B9 \u03BC\u03B5\u03B3\u03B1\u03BB\u03CD\u03C4\u03B5\u03C1\u03BF
+    \u03B1\u03C0\u03CC \u03C4\u03BF \u03B4\u03B5\u03BE\u03AF, \u03B1\u03BD\u03C4\u03AC\u03BB\u03BB\u03B1\u03BE\u03AD
+    \u03C4\u03B1.\r\n3. \u0393\u03B9\u03B1 \u03C6\u03B8\u03AF\u03BD\u03BF\u03C5\u03C3\u03B1
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7, \u03B1\u03BD \u03C4\u03BF
+    \u03B1\u03C1\u03B9\u03C3\u03C4\u03B5\u03C1\u03CC \u03C4\u03AD\u03C1\u03B1\u03C2
+    \u03B5\u03AF\u03BD\u03B1\u03B9 \u03BC\u03B9\u03BA\u03C1\u03CC\u03C4\u03B5\u03C1\u03BF
+    \u03B1\u03C0\u03CC \u03C4\u03BF \u03B4\u03B5\u03BE\u03AF, \u03B1\u03BD\u03C4\u03AC\u03BB\u03BB\u03B1\u03BE\u03AD
+    \u03C4\u03B1.\r\n4. \u03A3\u03C5\u03BD\u03AD\u03C7\u03B9\u03C3\u03B5 \u03BD\u03B1
+    \u03C3\u03C5\u03B3\u03BA\u03C1\u03AF\u03BD\u03B5\u03B9\u03C2 \u03B3\u03B5\u03B9\u03C4\u03BF\u03BD\u03B9\u03BA\u03AC
+    \u03C4\u03AD\u03C1\u03B1\u03C4\u03B1 \u03BC\u03AD\u03C7\u03C1\u03B9 \u03BD\u03B1
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03B8\u03B5\u03AF \u03B7 \u03C3\u03B5\u03B9\u03C1\u03AC.\r\n\r\n\r\nInsertion
+    Sort:\r\n1. \u03A4\u03BF \u03C0\u03C1\u03CE\u03C4\u03BF \u03C4\u03AD\u03C1\u03B1\u03C2
+    \u03B8\u03B5\u03C9\u03C1\u03B5\u03AF\u03C4\u03B1\u03B9 \u03AE\u03B4\u03B7 \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03BC\u03AD\u03BD\u03BF.\r\n2.
+    \u0395\u03C0\u03AF\u03BB\u03B5\u03BE\u03B5 \u03C4\u03BF \u03C0\u03C1\u03CE\u03C4\u03BF
+    \u03BC\u03B7 \u03C4\u03B1\u03BE\u03B9\u03BD\u03BF\u03BC\u03B7\u03BC\u03AD\u03BD\u03BF
+    \u03C4\u03AD\u03C1\u03B1\u03C2. \u0391\u03C5\u03C4\u03CC \u03B5\u03AF\u03BD\u03B1\u03B9
+    \u03C4\u03BF \u03BA\u03BB\u03B5\u03B9\u03B4\u03AF.\r\n3. \u03A3\u03CD\u03B3\u03BA\u03C1\u03B9\u03BD\u03B5
+    \u03C4\u03BF \u03BA\u03BB\u03B5\u03B9\u03B4\u03AF \u03BC\u03B5 \u03C4\u03BF \u03C4\u03AD\u03C1\u03B1\u03C2
+    \u03C3\u03C4\u03B1 \u03B1\u03C1\u03B9\u03C3\u03C4\u03B5\u03C1\u03AC \u03C4\u03BF\u03C5.\r\n4.
+    \u0393\u03B9\u03B1 \u03B1\u03CD\u03BE\u03BF\u03C5\u03C3\u03B1 \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7,
+    \u03B1\u03BD \u03C4\u03BF \u03BA\u03BB\u03B5\u03B9\u03B4\u03AF \u03B5\u03AF\u03BD\u03B1\u03B9
+    \u03BC\u03B9\u03BA\u03C1\u03CC\u03C4\u03B5\u03C1\u03BF, \u03BC\u03B5\u03C4\u03B1\u03BA\u03AF\u03BD\u03B7\u03C3\u03AD
+    \u03C4\u03BF \u03B1\u03C1\u03B9\u03C3\u03C4\u03B5\u03C1\u03AC.\r\n5. \u0393\u03B9\u03B1
+    \u03C6\u03B8\u03AF\u03BD\u03BF\u03C5\u03C3\u03B1 \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7,
+    \u03B1\u03BD \u03C4\u03BF \u03BA\u03BB\u03B5\u03B9\u03B4\u03AF \u03B5\u03AF\u03BD\u03B1\u03B9
+    \u03BC\u03B5\u03B3\u03B1\u03BB\u03CD\u03C4\u03B5\u03C1\u03BF, \u03BC\u03B5\u03C4\u03B1\u03BA\u03AF\u03BD\u03B7\u03C3\u03AD
+    \u03C4\u03BF \u03B1\u03C1\u03B9\u03C3\u03C4\u03B5\u03C1\u03AC.\r\n6. \u03A3\u03C5\u03BD\u03AD\u03C7\u03B9\u03C3\u03B5
+    \u03BD\u03B1 \u03BC\u03B5\u03C4\u03B1\u03BA\u03B9\u03BD\u03B5\u03AF\u03C2 \u03C4\u03BF
+    \u03BA\u03BB\u03B5\u03B9\u03B4\u03AF \u03B1\u03C1\u03B9\u03C3\u03C4\u03B5\u03C1\u03AC
+    \u03BC\u03AD\u03C7\u03C1\u03B9 \u03BD\u03B1 \u03C6\u03C4\u03AC\u03C3\u03B5\u03B9
+    \u03C3\u03C4\u03B7 \u03C3\u03C9\u03C3\u03C4\u03AE \u03B8\u03AD\u03C3\u03B7.\r\n\r\n\r\n3
+    \u03BB\u03AC\u03B8\u03B7 \u03C3\u03B7\u03BC\u03B1\u03AF\u03BD\u03BF\u03C5\u03BD
+    Game Over."
 --- !u!1 &1847414701
 GameObject:
   m_ObjectHideFlags: 0
@@ -6269,6 +6932,7 @@ RectTransform:
   - {fileID: 1618264639}
   - {fileID: 778787340}
   - {fileID: 814569561}
+  - {fileID: 681077415}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6673,6 +7337,7 @@ GameObject:
   - component: {fileID: 2014519819}
   - component: {fileID: 2014519821}
   - component: {fileID: 2014519820}
+  - component: {fileID: 2014519822}
   m_Layer: 5
   m_Name: Confirm
   m_TagString: Untagged
@@ -6799,6 +7464,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2014519818}
   m_CullTransparentMesh: 1
+--- !u!114 &2014519822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2014519818}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: YES
+  greekText: "\u039D\u0391\u0399"
 --- !u!1 &2118441638
 GameObject:
   m_ObjectHideFlags: 0
@@ -6866,7 +7545,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09411765, g: 0.12156863, b: 0.16862746, a: 0.92156863}
+  m_Color: {r: 0.078431375, g: 0.101960786, b: 0.14117648, a: 0.9098039}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7021,3 +7700,4 @@ SceneRoots:
   - {fileID: 1935176756}
   - {fileID: 814193403}
   - {fileID: 31446615}
+  - {fileID: 1599840744}

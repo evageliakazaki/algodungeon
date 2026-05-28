@@ -28,6 +28,8 @@ namespace AlgoDungeon.UI
 
         private void Start()
         {
+            Time.timeScale = 1f;
+
             if (menuPanel != null)
                 menuPanel.SetActive(false);
 
@@ -35,6 +37,11 @@ namespace AlgoDungeon.UI
                 backConfirmPanel.SetActive(false);
 
             UpdateAudioVisuals();
+        }
+
+        private void OnDestroy()
+        {
+            Time.timeScale = 1f;
         }
 
         public void ToggleMenu()
@@ -48,7 +55,10 @@ namespace AlgoDungeon.UI
             menuPanel.SetActive(newState);
 
             if (!newState && backConfirmPanel != null)
+            {
                 backConfirmPanel.SetActive(false);
+                Time.timeScale = 1f;
+            }
 
             UpdateAudioVisuals();
         }
@@ -56,6 +66,8 @@ namespace AlgoDungeon.UI
         public void CloseMenu()
         {
             PlayGear();
+
+            Time.timeScale = 1f;
 
             if (menuPanel != null)
                 menuPanel.SetActive(false);
@@ -68,6 +80,8 @@ namespace AlgoDungeon.UI
         {
             PlayButtonClick();
 
+            Time.timeScale = 0f;
+
             if (backConfirmPanel != null)
                 backConfirmPanel.SetActive(true);
         }
@@ -75,6 +89,8 @@ namespace AlgoDungeon.UI
         public void CancelBack()
         {
             PlayBack();
+
+            Time.timeScale = 1f;
 
             if (backConfirmPanel != null)
                 backConfirmPanel.SetActive(false);
@@ -84,10 +100,10 @@ namespace AlgoDungeon.UI
         {
             PlayBack();
 
+            Time.timeScale = 1f;
+
             string currentScene = SceneManager.GetActiveScene().name;
 
-            // Από όλα τα Level Selects γυρνάμε στο SortOrderSelect.
-            // Αυτό ισχύει και για ascending και για descending level select scenes.
             if (currentScene == bubbleLevelSelectScene ||
                 currentScene == bubbleDescendingLevelSelectScene ||
                 currentScene == selectionLevelSelectScene ||
@@ -99,49 +115,42 @@ namespace AlgoDungeon.UI
                 return;
             }
 
-            // Από ascending Selection πίστες/tutorial γυρνάμε στο SelectionLevelSelect.
             if (currentScene.StartsWith("Selection_Level_") || currentScene == "SelectionTutorial")
             {
                 SceneManager.LoadScene(selectionLevelSelectScene);
                 return;
             }
 
-            // Από ascending Bubble πίστες/tutorial γυρνάμε στο BubbleLevelSelect.
             if (currentScene.StartsWith("Bubble_Level_") || currentScene == "Bubble_Tutorial")
             {
                 SceneManager.LoadScene(bubbleLevelSelectScene);
                 return;
             }
 
-            // Από ascending Insertion πίστες/tutorial γυρνάμε στο InsertionLevelSelect.
             if (currentScene.StartsWith("Insertion_Level_") || currentScene == "Insertion_Tutorial")
             {
                 SceneManager.LoadScene(insertionLevelSelectScene);
                 return;
             }
 
-            // Από descending Selection πίστες/tutorial γυρνάμε στο SelectionDescendingLevelSelect.
             if (currentScene.StartsWith("Selection_Desc_Level_") || currentScene == "Selection_Desc_Tutorial")
             {
                 SceneManager.LoadScene(selectionDescendingLevelSelectScene);
                 return;
             }
 
-            // Από descending Bubble πίστες/tutorial γυρνάμε στο BubbleDescendingLevelSelect.
             if (currentScene.StartsWith("Bubble_Desc_Level_") || currentScene == "Bubble_Desc_Tutorial")
             {
                 SceneManager.LoadScene(bubbleDescendingLevelSelectScene);
                 return;
             }
 
-            // Από descending Insertion πίστες/tutorial γυρνάμε στο InsertionDescendingLevelSelect.
             if (currentScene.StartsWith("Insertion_Desc_Level_") || currentScene == "Insertion_Desc_Tutorial")
             {
                 SceneManager.LoadScene(insertionDescendingLevelSelectScene);
                 return;
             }
 
-            // Fallback.
             SceneManager.LoadScene(algorithmSelectScene);
         }
 

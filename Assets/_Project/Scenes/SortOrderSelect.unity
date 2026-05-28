@@ -549,6 +549,7 @@ GameObject:
   - component: {fileID: 408459799}
   - component: {fileID: 408459801}
   - component: {fileID: 408459800}
+  - component: {fileID: 408459802}
   m_Layer: 5
   m_Name: ascending
   m_TagString: Untagged
@@ -675,6 +676,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 408459798}
   m_CullTransparentMesh: 1
+--- !u!114 &408459802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408459798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: ASCEDING
+  greekText: "\u0391\u03A5\u039E\u039F\u03A5\u03A3\u0391"
 --- !u!1 &417866724
 GameObject:
   m_ObjectHideFlags: 0
@@ -686,6 +701,7 @@ GameObject:
   - component: {fileID: 417866725}
   - component: {fileID: 417866727}
   - component: {fileID: 417866726}
+  - component: {fileID: 417866728}
   m_Layer: 5
   m_Name: descending
   m_TagString: Untagged
@@ -812,6 +828,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 417866724}
   m_CullTransparentMesh: 1
+--- !u!114 &417866728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417866724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: DESCEDING
+  greekText: "\u03A6\u0398\u0399\u039D\u039F\u03A5\u03A3\u0391"
 --- !u!1 &602937864
 GameObject:
   m_ObjectHideFlags: 0
@@ -1441,6 +1471,7 @@ GameObject:
   - component: {fileID: 1357512070}
   - component: {fileID: 1357512072}
   - component: {fileID: 1357512071}
+  - component: {fileID: 1357512073}
   m_Layer: 5
   m_Name: SubtitleText H
   m_TagString: Untagged
@@ -1567,6 +1598,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1357512069}
   m_CullTransparentMesh: 1
+--- !u!114 &1357512073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357512069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: Choose Sorting Order
+  greekText: "\u0395\u03C0\u03AF\u03BB\u03B5\u03BE\u03B5 \u03B5\u03AF\u03B4\u03BF\u03C2
+    \u03C4\u03B1\u03BE\u03B9\u03BD\u03CC\u03BC\u03B7\u03C3\u03B7\u03C2"
 --- !u!1 &1534747177
 GameObject:
   m_ObjectHideFlags: 0

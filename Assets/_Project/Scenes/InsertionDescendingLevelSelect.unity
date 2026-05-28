@@ -4858,6 +4858,7 @@ GameObject:
   - component: {fileID: 1790367789}
   - component: {fileID: 1790367791}
   - component: {fileID: 1790367790}
+  - component: {fileID: 1790367792}
   m_Layer: 5
   m_Name: SubtitleText H
   m_TagString: Untagged
@@ -4984,6 +4985,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790367788}
   m_CullTransparentMesh: 1
+--- !u!114 &1790367792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790367788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: Choose a level
+  greekText: "\u0395\u03C0\u03AF\u03BB\u03B5\u03BE\u03B5 \u03B5\u03C0\u03AF\u03C0\u03B5\u03B4\u03BF"
 --- !u!1 &1841318764
 GameObject:
   m_ObjectHideFlags: 0

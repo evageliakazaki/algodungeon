@@ -68,26 +68,35 @@ namespace AlgoDungeon.Sorting
             {
                 if (tile != currentTile)
                 {
-                    SetFeedback($"Select {currentTile.Value} first.");
+                    SetFeedback(
+                        T(
+                            $"Select {currentTile.Value} first.",
+                            $"Επίλεξε πρώτα το {currentTile.Value}."
+                        )
+                    );
                     return;
                 }
 
                 firstSelected = tile;
                 tile.SetState(TileState.Selected);
 
-                // Σημαντικό fix:
-                // Αν το μεγαλύτερο είναι ήδη στη θέση currentPosition,
-                // δεν ζητάμε να ξαναπατήσει το ίδιο τέρας.
                 if (maxIndex == currentPosition)
                 {
                     SetInstruction(
-                        "Good!\n\n" +
-                        $"{currentTile.Value} is already the largest monster\n" +
-                        "in the unsorted part.\n\n" +
-                        "No swap is needed."
+                        T(
+                            "Good!\n\n" +
+                            $"{currentTile.Value} is already the largest monster\n" +
+                            "in the unsorted part.\n\n" +
+                            "No swap is needed.",
+
+                            "Ωραία!\n\n" +
+                            $"Το {currentTile.Value} είναι ήδη το μεγαλύτερο τέρας\n" +
+                            "στο μη ταξινομημένο τμήμα.\n\n" +
+                            "Δεν χρειάζεται ανταλλαγή."
+                        )
                     );
 
-                    SetFeedback("No swap needed.");
+                    SetFeedback(T("No swap needed.", "Δεν χρειάζεται ανταλλαγή."));
 
                     waiting = true;
                     Invoke(nameof(AfterNoSwap), 0.6f);
@@ -95,25 +104,42 @@ namespace AlgoDungeon.Sorting
                 }
 
                 SetInstruction(
-                    "Good!\n\n" +
-                    "In Descending Selection Sort, we search for the largest monster\n" +
-                    "in the unsorted part.\n\n" +
-                    $"Now select {maxTile.Value}."
+                    T(
+                        "Good!\n\n" +
+                        "In Descending Selection Sort, we search for the largest monster\n" +
+                        "in the unsorted part.\n\n" +
+                        $"Now select {maxTile.Value}.",
+
+                        "Ωραία!\n\n" +
+                        "Στη φθίνουσα Selection Sort, ψάχνουμε το μεγαλύτερο τέρας\n" +
+                        "στο μη ταξινομημένο τμήμα.\n\n" +
+                        $"Τώρα επίλεξε το {maxTile.Value}."
+                    )
                 );
 
-                SetFeedback("Correct!");
+                SetFeedback(T("Correct!", "Σωστά!"));
                 return;
             }
 
             if (tile == firstSelected)
             {
-                SetFeedback($"Now select {maxTile.Value}.");
+                SetFeedback(
+                    T(
+                        $"Now select {maxTile.Value}.",
+                        $"Τώρα επίλεξε το {maxTile.Value}."
+                    )
+                );
                 return;
             }
 
             if (tile != maxTile)
             {
-                SetFeedback($"Select the largest monster: {maxTile.Value}.");
+                SetFeedback(
+                    T(
+                        $"Select the largest monster: {maxTile.Value}.",
+                        $"Επίλεξε το μεγαλύτερο τέρας: το {maxTile.Value}."
+                    )
+                );
                 return;
             }
 
@@ -122,7 +148,7 @@ namespace AlgoDungeon.Sorting
             firstSelected.SetState(TileState.Comparing);
             tile.SetState(TileState.Comparing);
 
-            SetFeedback("Correct choice!");
+            SetFeedback(T("Correct choice!", "Σωστή επιλογή!"));
 
             arrayManager.SwapTiles(currentPosition, maxIndex);
 
@@ -178,11 +204,19 @@ namespace AlgoDungeon.Sorting
             MonsterTile currentTile = arrayManager.Tiles[currentPosition];
 
             SetInstruction(
-                "Descending Selection Sort:\n\n" +
-                "1. Select the first unsorted monster.\n" +
-                "2. Find the largest monster in the unsorted part.\n" +
-                "3. Swap them into position.\n\n" +
-                $"Move to {currentTile.Value} and press E."
+                T(
+                    "Descending Selection Sort:\n\n" +
+                    "1. Select the first unsorted monster.\n" +
+                    "2. Find the largest monster in the unsorted part.\n" +
+                    "3. Swap them into position.\n\n" +
+                    $"Move to {currentTile.Value} and press E.",
+
+                    "Φθίνουσα Selection Sort:\n\n" +
+                    "1. Επίλεξε το πρώτο μη ταξινομημένο τέρας.\n" +
+                    "2. Βρες το μεγαλύτερο τέρας στο μη ταξινομημένο τμήμα.\n" +
+                    "3. Αντάλλαξέ τα ώστε να μπει στη σωστή θέση.\n\n" +
+                    $"Πήγαινε στο {currentTile.Value} και πάτησε E."
+                )
             );
 
             SetFeedback("");
@@ -228,14 +262,22 @@ namespace AlgoDungeon.Sorting
             }
 
             SetInstruction(
-                "Excellent!\n\n" +
-                "You sorted the monsters using Descending Selection Sort:\n\n" +
-                "1. Select the first unsorted monster.\n" +
-                "2. Find the largest monster in the unsorted part.\n" +
-                "3. Swap it into position."
+                T(
+                    "Excellent!\n\n" +
+                    "You sorted the monsters using Descending Selection Sort:\n\n" +
+                    "1. Select the first unsorted monster.\n" +
+                    "2. Find the largest monster in the unsorted part.\n" +
+                    "3. Swap it into position.",
+
+                    "Εξαιρετικά!\n\n" +
+                    "Ταξινόμησες τα τέρατα με φθίνουσα Selection Sort:\n\n" +
+                    "1. Επίλεξε το πρώτο μη ταξινομημένο τέρας.\n" +
+                    "2. Βρες το μεγαλύτερο τέρας στο μη ταξινομημένο τμήμα.\n" +
+                    "3. Αντάλλαξέ το ώστε να μπει στη σωστή θέση."
+                )
             );
 
-            SetFeedback("You are ready!");
+            SetFeedback(T("You are ready!", "Είσαι έτοιμος/η!"));
 
             if (startButton != null)
                 startButton.gameObject.SetActive(true);
@@ -263,6 +305,16 @@ namespace AlgoDungeon.Sorting
                 if (tile.GetState() != TileState.Sorted)
                     tile.SetState(TileState.Idle);
             }
+        }
+
+        private bool IsGreek()
+        {
+            return LanguageManager.Instance != null && LanguageManager.Instance.IsGreek();
+        }
+
+        private string T(string english, string greek)
+        {
+            return IsGreek() ? greek : english;
         }
 
         public void StartDungeon()

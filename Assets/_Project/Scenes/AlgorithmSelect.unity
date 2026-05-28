@@ -456,10 +456,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f43e07ebb7650b4e94c132f49886982, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.AlgorithmSelectController
+  sortOrderSelectScene: SortOrderSelect
   mainMenuScene: MainMenu
-  selectionLevelSelectScene: SelectionLevelSelect
-  bubbleLevelSelectScene: BubbleLevelSelect
-  insertionLevelSelectScene: InsertionLevelSelect
 --- !u!1 &301553498
 GameObject:
   m_ObjectHideFlags: 0
@@ -547,6 +545,7 @@ GameObject:
   - component: {fileID: 408459799}
   - component: {fileID: 408459801}
   - component: {fileID: 408459800}
+  - component: {fileID: 408459802}
   m_Layer: 5
   m_Name: Selection
   m_TagString: Untagged
@@ -673,6 +672,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 408459798}
   m_CullTransparentMesh: 1
+--- !u!114 &408459802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408459798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: SELECTION SORT
+  greekText: "\u03A4\u0391\u039E\u0399\u039D\u039F\u039C\u0397\u03A3\u0397 \u0395\u03A0\u0399\u039B\u039F\u0393\u0397\u03A3"
 --- !u!1 &417866724
 GameObject:
   m_ObjectHideFlags: 0
@@ -684,6 +697,7 @@ GameObject:
   - component: {fileID: 417866725}
   - component: {fileID: 417866727}
   - component: {fileID: 417866726}
+  - component: {fileID: 417866728}
   m_Layer: 5
   m_Name: Insertion
   m_TagString: Untagged
@@ -810,6 +824,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 417866724}
   m_CullTransparentMesh: 1
+--- !u!114 &417866728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417866724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: INSERTION SORT
+  greekText: "\u03A4\u0391\u039E\u0399\u039D\u039F\u039C\u0397\u03A3\u0397 \u0395\u0399\u03A3\u0391\u0393\u03A9\u0393\u0397\u03A3"
 --- !u!1 &602937864
 GameObject:
   m_ObjectHideFlags: 0
@@ -1003,7 +1031,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 160}
+  m_SizeDelta: {x: 230, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &782228750
 MonoBehaviour:
@@ -1258,6 +1286,7 @@ GameObject:
   - component: {fileID: 829194236}
   - component: {fileID: 829194238}
   - component: {fileID: 829194237}
+  - component: {fileID: 829194239}
   m_Layer: 5
   m_Name: Bubble
   m_TagString: Untagged
@@ -1384,6 +1413,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 829194235}
   m_CullTransparentMesh: 1
+--- !u!114 &829194239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 829194235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: BUBBLE SORT
+  greekText: "\u03A4\u0391\u039E\u0399\u039D\u039F\u039C\u0397\u03A3\u0397 \u03A6\u03A5\u03A3\u0391\u039B\u0399\u0394\u0391\u03A3"
 --- !u!1 &1292224137
 GameObject:
   m_ObjectHideFlags: 0
@@ -1423,7 +1466,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 160}
+  m_SizeDelta: {x: 230, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1292224139
 MonoBehaviour:
@@ -1560,6 +1603,7 @@ GameObject:
   - component: {fileID: 1357512070}
   - component: {fileID: 1357512072}
   - component: {fileID: 1357512071}
+  - component: {fileID: 1357512073}
   m_Layer: 5
   m_Name: SubtitleText H
   m_TagString: Untagged
@@ -1686,6 +1730,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1357512069}
   m_CullTransparentMesh: 1
+--- !u!114 &1357512073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357512069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c497cec4654a3ac429d548bfa5a8781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AlgoDungeon.UI.LocalizedText
+  englishText: Select a sorting algorithm
+  greekText: "\u0395\u03C0\u03AF\u03BB\u03B5\u03BE\u03B5 \u03B1\u03BB\u03B3\u03CC\u03C1\u03B9\u03B8\u03BC\u03BF"
 --- !u!1 &1534747177
 GameObject:
   m_ObjectHideFlags: 0
@@ -1817,7 +1875,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 160}
+  m_SizeDelta: {x: 230, y: 160}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1735806917
 MonoBehaviour:

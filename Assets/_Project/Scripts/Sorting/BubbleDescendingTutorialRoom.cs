@@ -70,7 +70,12 @@ namespace AlgoDungeon.Sorting
             {
                 if (tile != expectedLeftTile)
                 {
-                    SetFeedback($"Select {expectedLeftTile.Value} first.");
+                    SetFeedback(
+                        T(
+                            $"Select {expectedLeftTile.Value} first.",
+                            $"Επίλεξε πρώτα το {expectedLeftTile.Value}."
+                        )
+                    );
                     return;
                 }
 
@@ -78,31 +83,53 @@ namespace AlgoDungeon.Sorting
                 tile.SetState(TileState.Selected);
 
                 SetInstruction(
-                    "Good!\n\n" +
-                    "In Bubble Sort, we compare neighboring monsters.\n" +
-                    "For descending order, the bigger monster moves left.\n\n" +
-                    $"Now move to {expectedRightTile.Value} and press E."
+                    T(
+                        "Good!\n\n" +
+                        "In Bubble Sort, we compare neighboring monsters.\n" +
+                        "For descending order, the bigger monster moves left.\n\n" +
+                        $"Now move to {expectedRightTile.Value} and press E.",
+
+                        "Ωραία!\n\n" +
+                        "Στο Bubble Sort συγκρίνουμε γειτονικά τέρατα.\n" +
+                        "Για φθίνουσα ταξινόμηση, το μεγαλύτερο τέρας μετακινείται αριστερά.\n\n" +
+                        $"Τώρα πήγαινε στο {expectedRightTile.Value} και πάτησε E."
+                    )
                 );
 
-                SetFeedback("Correct!");
+                SetFeedback(T("Correct!", "Σωστά!"));
                 return;
             }
 
             if (tile == firstSelected)
             {
-                SetFeedback($"Now select {expectedRightTile.Value}.");
+                SetFeedback(
+                    T(
+                        $"Now select {expectedRightTile.Value}.",
+                        $"Τώρα επίλεξε το {expectedRightTile.Value}."
+                    )
+                );
                 return;
             }
 
             if (tile != expectedRightTile)
             {
-                SetFeedback($"Select {expectedRightTile.Value}.");
+                SetFeedback(
+                    T(
+                        $"Select {expectedRightTile.Value}.",
+                        $"Επίλεξε το {expectedRightTile.Value}."
+                    )
+                );
                 return;
             }
 
             if (!AreAdjacent(firstSelected, tile))
             {
-                SetFeedback("They must be neighbors.");
+                SetFeedback(
+                    T(
+                        "They must be neighbors.",
+                        "Πρέπει να είναι γειτονικά τέρατα."
+                    )
+                );
                 return;
             }
 
@@ -113,12 +140,12 @@ namespace AlgoDungeon.Sorting
 
             if (firstSelected.Value < tile.Value)
             {
-                SetFeedback("Correct swap!");
+                SetFeedback(T("Correct swap!", "Σωστή ανταλλαγή!"));
                 SwapSelectedPair(tile);
             }
             else
             {
-                SetFeedback("No swap needed.");
+                SetFeedback(T("No swap needed.", "Δεν χρειάζεται ανταλλαγή."));
                 waiting = true;
                 Invoke(nameof(AfterNoSwap), 0.45f);
             }
@@ -147,11 +174,19 @@ namespace AlgoDungeon.Sorting
             MonsterTile rightTile = arrayManager.Tiles[expectedRightIndex];
 
             SetInstruction(
-                "Descending Bubble Sort:\n\n" +
-                "Compare two neighboring monsters.\n" +
-                "If the left monster is smaller than the right one,\n" +
-                "they swap positions.\n\n" +
-                $"Move to {leftTile.Value} and press E."
+                T(
+                    "Descending Bubble Sort:\n\n" +
+                    "Compare two neighboring monsters.\n" +
+                    "If the left monster is smaller than the right one,\n" +
+                    "they swap positions.\n\n" +
+                    $"Move to {leftTile.Value} and press E.",
+
+                    "Φθίνουσα Bubble Sort:\n\n" +
+                    "Σύγκρινε δύο γειτονικά τέρατα.\n" +
+                    "Αν το αριστερό τέρας είναι μικρότερο από το δεξί,\n" +
+                    "τότε αλλάζουν θέση.\n\n" +
+                    $"Πήγαινε στο {leftTile.Value} και πάτησε E."
+                )
             );
 
             SetFeedback("");
@@ -238,14 +273,22 @@ namespace AlgoDungeon.Sorting
             }
 
             SetInstruction(
-                "Excellent!\n\n" +
-                "You sorted the monsters using Descending Bubble Sort:\n\n" +
-                "1. Compare neighboring monsters.\n" +
-                "2. If the left one is smaller, swap them.\n" +
-                "3. Repeat until the row is sorted from largest to smallest."
+                T(
+                    "Excellent!\n\n" +
+                    "You sorted the monsters using Descending Bubble Sort:\n\n" +
+                    "1. Compare neighboring monsters.\n" +
+                    "2. If the left one is smaller, swap them.\n" +
+                    "3. Repeat until the row is sorted from largest to smallest.",
+
+                    "Εξαιρετικά!\n\n" +
+                    "Ταξινόμησες τα τέρατα με φθίνουσα Bubble Sort:\n\n" +
+                    "1. Σύγκρινε γειτονικά τέρατα.\n" +
+                    "2. Αν το αριστερό είναι μικρότερο, αντάλλαξέ τα.\n" +
+                    "3. Επανάλαβε μέχρι η σειρά να ταξινομηθεί από το μεγαλύτερο στο μικρότερο."
+                )
             );
 
-            SetFeedback("You are ready!");
+            SetFeedback(T("You are ready!", "Είσαι έτοιμος/η!"));
 
             if (startButton != null)
                 startButton.gameObject.SetActive(true);
@@ -273,6 +316,16 @@ namespace AlgoDungeon.Sorting
                 if (tile.GetState() != TileState.Sorted)
                     tile.SetState(TileState.Idle);
             }
+        }
+
+        private bool IsGreek()
+        {
+            return LanguageManager.Instance != null && LanguageManager.Instance.IsGreek();
+        }
+
+        private string T(string english, string greek)
+        {
+            return IsGreek() ? greek : english;
         }
 
         public void StartDungeon()

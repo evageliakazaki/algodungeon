@@ -87,19 +87,27 @@ namespace AlgoDungeon.Sorting
 
         private void SelectFirstKey(MonsterTile tile)
         {
-            // Initial array: 3, 1, 4, 2, 5
-            // First unsorted monster is 1.
             if (tile.Value == 1)
             {
                 activeKey = tile;
                 tile.SetState(TileState.Selected);
 
                 SetStep(1);
-                SetFeedback("Correct! 1 is the first unsorted monster, so it becomes the key.");
+                SetFeedback(
+                    T(
+                        "Correct! 1 is the first unsorted monster, so it becomes the key.",
+                        "Σωστά! Το 1 είναι το πρώτο μη ταξινομημένο τέρας, άρα γίνεται το κλειδί."
+                    )
+                );
             }
             else
             {
-                SetFeedback("Not yet. The first unsorted monster is 1.");
+                SetFeedback(
+                    T(
+                        "Not yet. The first unsorted monster is 1.",
+                        "Όχι ακόμα. Το πρώτο μη ταξινομημένο τέρας είναι το 1."
+                    )
+                );
             }
         }
 
@@ -118,7 +126,12 @@ namespace AlgoDungeon.Sorting
                 activeKey.SetState(TileState.Comparing);
                 tile.SetState(TileState.Comparing);
 
-                SetFeedback("Correct! 1 is smaller than 3, so it moves left.");
+                SetFeedback(
+                    T(
+                        "Correct! 1 is smaller than 3, so it moves left.",
+                        "Σωστά! Το 1 είναι μικρότερο από το 3, άρα μετακινείται αριστερά."
+                    )
+                );
 
                 arrayManager.SwapTiles(tile.CurrentIndex, activeKey.CurrentIndex);
 
@@ -129,7 +142,12 @@ namespace AlgoDungeon.Sorting
             }
             else
             {
-                SetFeedback("Not yet. Compare 1 with the monster directly on its left: 3.");
+                SetFeedback(
+                    T(
+                        "Not yet. Compare 1 with the monster directly on its left: 3.",
+                        "Όχι ακόμα. Σύγκρινε το 1 με το τέρας ακριβώς στα αριστερά του: το 3."
+                    )
+                );
             }
         }
 
@@ -138,7 +156,6 @@ namespace AlgoDungeon.Sorting
             waiting = false;
             ResetStates();
 
-            // Array is now: 1, 3, 4, 2, 5
             MarkSortedUntil(1);
 
             SetStep(2);
@@ -146,19 +163,27 @@ namespace AlgoDungeon.Sorting
 
         private void SelectSecondKey(MonsterTile tile)
         {
-            // Sorted part: 1, 3
-            // Next first unsorted monster is 4.
             if (tile.Value == 4 && tile.CurrentIndex == 2)
             {
                 activeKey = tile;
                 tile.SetState(TileState.Selected);
 
                 SetStep(3);
-                SetFeedback("Correct! 4 is now the first unsorted monster, so it becomes the key.");
+                SetFeedback(
+                    T(
+                        "Correct! 4 is now the first unsorted monster, so it becomes the key.",
+                        "Σωστά! Το 4 είναι τώρα το πρώτο μη ταξινομημένο τέρας, άρα γίνεται το κλειδί."
+                    )
+                );
             }
             else
             {
-                SetFeedback("The first two monsters are sorted. Now select the next first unsorted monster: 4.");
+                SetFeedback(
+                    T(
+                        "The first two monsters are sorted. Now select the next first unsorted monster: 4.",
+                        "Τα δύο πρώτα τέρατα είναι ταξινομημένα. Τώρα επίλεξε το επόμενο πρώτο μη ταξινομημένο τέρας: το 4."
+                    )
+                );
             }
         }
 
@@ -177,7 +202,12 @@ namespace AlgoDungeon.Sorting
                 activeKey.SetState(TileState.Comparing);
                 tile.SetState(TileState.Comparing);
 
-                SetFeedback("Correct! 4 is bigger than 3, so it stays where it is.");
+                SetFeedback(
+                    T(
+                        "Correct! 4 is bigger than 3, so it stays where it is.",
+                        "Σωστά! Το 4 είναι μεγαλύτερο από το 3, άρα μένει στη θέση του."
+                    )
+                );
 
                 activeKey = null;
                 waiting = true;
@@ -186,7 +216,12 @@ namespace AlgoDungeon.Sorting
             }
             else
             {
-                SetFeedback("Not yet. Compare 4 with the monster directly on its left: 3.");
+                SetFeedback(
+                    T(
+                        "Not yet. Compare 4 with the monster directly on its left: 3.",
+                        "Όχι ακόμα. Σύγκρινε το 4 με το τέρας ακριβώς στα αριστερά του: το 3."
+                    )
+                );
             }
         }
 
@@ -195,7 +230,6 @@ namespace AlgoDungeon.Sorting
             waiting = false;
             ResetStates();
 
-            // Array is still: 1, 3, 4, 2, 5
             MarkSortedUntil(2);
 
             SetStep(4);
@@ -203,19 +237,27 @@ namespace AlgoDungeon.Sorting
 
         private void SelectThirdKey(MonsterTile tile)
         {
-            // Sorted part: 1, 3, 4
-            // Next first unsorted monster is 2.
             if (tile.Value == 2)
             {
                 activeKey = tile;
                 tile.SetState(TileState.Selected);
 
                 SetStep(5);
-                SetFeedback("Correct! 2 is now the first unsorted monster, so it becomes the key.");
+                SetFeedback(
+                    T(
+                        "Correct! 2 is now the first unsorted monster, so it becomes the key.",
+                        "Σωστά! Το 2 είναι τώρα το πρώτο μη ταξινομημένο τέρας, άρα γίνεται το κλειδί."
+                    )
+                );
             }
             else
             {
-                SetFeedback("The first three monsters are sorted. Now select the next first unsorted monster: 2.");
+                SetFeedback(
+                    T(
+                        "The first three monsters are sorted. Now select the next first unsorted monster: 2.",
+                        "Τα τρία πρώτα τέρατα είναι ταξινομημένα. Τώρα επίλεξε το επόμενο πρώτο μη ταξινομημένο τέρας: το 2."
+                    )
+                );
             }
         }
 
@@ -234,7 +276,12 @@ namespace AlgoDungeon.Sorting
                 activeKey.SetState(TileState.Comparing);
                 tile.SetState(TileState.Comparing);
 
-                SetFeedback("Correct! 2 is smaller than 4, so it moves left.");
+                SetFeedback(
+                    T(
+                        "Correct! 2 is smaller than 4, so it moves left.",
+                        "Σωστά! Το 2 είναι μικρότερο από το 4, άρα μετακινείται αριστερά."
+                    )
+                );
 
                 arrayManager.SwapTiles(tile.CurrentIndex, activeKey.CurrentIndex);
 
@@ -244,7 +291,12 @@ namespace AlgoDungeon.Sorting
             }
             else
             {
-                SetFeedback("Not yet. Compare 2 with the monster directly on its left: 4.");
+                SetFeedback(
+                    T(
+                        "Not yet. Compare 2 with the monster directly on its left: 4.",
+                        "Όχι ακόμα. Σύγκρινε το 2 με το τέρας ακριβώς στα αριστερά του: το 4."
+                    )
+                );
             }
         }
 
@@ -253,7 +305,6 @@ namespace AlgoDungeon.Sorting
             waiting = false;
             ResetStates();
 
-            // Array is now: 1, 3, 2, 4, 5
             if (activeKey != null)
                 activeKey.SetState(TileState.Selected);
 
@@ -275,7 +326,12 @@ namespace AlgoDungeon.Sorting
                 activeKey.SetState(TileState.Comparing);
                 tile.SetState(TileState.Comparing);
 
-                SetFeedback("Correct! 2 is smaller than 3, so it moves left again.");
+                SetFeedback(
+                    T(
+                        "Correct! 2 is smaller than 3, so it moves left again.",
+                        "Σωστά! Το 2 είναι μικρότερο από το 3, άρα μετακινείται ξανά αριστερά."
+                    )
+                );
 
                 arrayManager.SwapTiles(tile.CurrentIndex, activeKey.CurrentIndex);
 
@@ -286,7 +342,12 @@ namespace AlgoDungeon.Sorting
             }
             else
             {
-                SetFeedback("Not yet. 2 must keep moving left. Compare it with 3.");
+                SetFeedback(
+                    T(
+                        "Not yet. 2 must keep moving left. Compare it with 3.",
+                        "Όχι ακόμα. Το 2 πρέπει να συνεχίσει να μετακινείται αριστερά. Σύγκρινέ το με το 3."
+                    )
+                );
             }
         }
 
@@ -295,7 +356,6 @@ namespace AlgoDungeon.Sorting
             waiting = false;
             ResetStates();
 
-            // Array is now: 1, 2, 3, 4, 5
             foreach (var tile in arrayManager.Tiles)
                 tile.SetState(TileState.Sorted);
 
@@ -310,67 +370,118 @@ namespace AlgoDungeon.Sorting
             {
                 case 0:
                     SetInstruction(
-                        "Controls:\n" +
-                        "Move with W A S D or the Arrow Keys.\n" +
-                        "Press E near a monster to select it.\n\n" +
-                        "Insertion Sort rule:\n" +
-                        "The first monster is already sorted.\n" +
-                        "Select the first unsorted monster as the key.\n" +
-                        "Then compare the key with the monster on its left.\n\n" +
-                        "Move to 1 and press E."
+                        T(
+                            "Controls:\n" +
+                            "Move with W A S D or the Arrow Keys.\n" +
+                            "Press E near a monster to select it.\n\n" +
+                            "Insertion Sort rule:\n" +
+                            "The first monster is already sorted.\n" +
+                            "Select the first unsorted monster as the key.\n" +
+                            "Then compare the key with the monster on its left.\n\n" +
+                            "Move to 1 and press E.",
+
+                            "Χειρισμός:\n" +
+                            "Μετακινήσου με W A S D ή με τα βελάκια.\n" +
+                            "Πάτησε E κοντά σε ένα τέρας για να το επιλέξεις.\n\n" +
+                            "Κανόνας Insertion Sort:\n" +
+                            "Το πρώτο τέρας θεωρείται ήδη ταξινομημένο.\n" +
+                            "Επίλεξε το πρώτο μη ταξινομημένο τέρας ως κλειδί.\n" +
+                            "Μετά σύγκρινε το κλειδί με το τέρας στα αριστερά του.\n\n" +
+                            "Πήγαινε στο 1 και πάτησε E."
+                        )
                     );
                     SetFeedback("");
                     break;
 
                 case 1:
                     SetInstruction(
-                        "Good!\n\n" +
-                        "1 is the key.\n" +
-                        "Now compare it with the monster on its left.\n\n" +
-                        "Move to 3 and press E."
+                        T(
+                            "Good!\n\n" +
+                            "1 is the key.\n" +
+                            "Now compare it with the monster on its left.\n\n" +
+                            "Move to 3 and press E.",
+
+                            "Ωραία!\n\n" +
+                            "Το 1 είναι το κλειδί.\n" +
+                            "Τώρα σύγκρινέ το με το τέρας στα αριστερά του.\n\n" +
+                            "Πήγαινε στο 3 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 2:
                     SetInstruction(
-                        "Great! 1 moved left and the first two monsters are sorted.\n\n" +
-                        "Now select the next first unsorted monster.\n\n" +
-                        "Move to 4 and press E."
+                        T(
+                            "Great! 1 moved left and the first two monsters are sorted.\n\n" +
+                            "Now select the next first unsorted monster.\n\n" +
+                            "Move to 4 and press E.",
+
+                            "Τέλεια! Το 1 μετακινήθηκε αριστερά και τα δύο πρώτα τέρατα είναι ταξινομημένα.\n\n" +
+                            "Τώρα επίλεξε το επόμενο πρώτο μη ταξινομημένο τέρας.\n\n" +
+                            "Πήγαινε στο 4 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 3:
                     SetInstruction(
-                        "Good!\n\n" +
-                        "4 is the key.\n" +
-                        "Compare it with the monster on its left.\n\n" +
-                        "Move to 3 and press E."
+                        T(
+                            "Good!\n\n" +
+                            "4 is the key.\n" +
+                            "Compare it with the monster on its left.\n\n" +
+                            "Move to 3 and press E.",
+
+                            "Ωραία!\n\n" +
+                            "Το 4 είναι το κλειδί.\n" +
+                            "Σύγκρινέ το με το τέρας στα αριστερά του.\n\n" +
+                            "Πήγαινε στο 3 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 4:
                     SetInstruction(
-                        "Nice! 4 is already in the correct position.\n\n" +
-                        "Now select the next first unsorted monster.\n\n" +
-                        "Move to 2 and press E."
+                        T(
+                            "Nice! 4 is already in the correct position.\n\n" +
+                            "Now select the next first unsorted monster.\n\n" +
+                            "Move to 2 and press E.",
+
+                            "Πολύ καλά! Το 4 βρίσκεται ήδη στη σωστή θέση.\n\n" +
+                            "Τώρα επίλεξε το επόμενο πρώτο μη ταξινομημένο τέρας.\n\n" +
+                            "Πήγαινε στο 2 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 5:
                     SetInstruction(
-                        "Good!\n\n" +
-                        "2 is the key.\n" +
-                        "Compare it with the monster on its left.\n\n" +
-                        "Move to 4 and press E."
+                        T(
+                            "Good!\n\n" +
+                            "2 is the key.\n" +
+                            "Compare it with the monster on its left.\n\n" +
+                            "Move to 4 and press E.",
+
+                            "Ωραία!\n\n" +
+                            "Το 2 είναι το κλειδί.\n" +
+                            "Σύγκρινέ το με το τέρας στα αριστερά του.\n\n" +
+                            "Πήγαινε στο 4 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 6:
                     SetInstruction(
-                        "Great! 2 moved left once.\n\n" +
-                        "But 2 is still smaller than the monster on its left.\n" +
-                        "Compare it again.\n\n" +
-                        "Move to 3 and press E."
+                        T(
+                            "Great! 2 moved left once.\n\n" +
+                            "But 2 is still smaller than the monster on its left.\n" +
+                            "Compare it again.\n\n" +
+                            "Move to 3 and press E.",
+
+                            "Τέλεια! Το 2 μετακινήθηκε μία φορά αριστερά.\n\n" +
+                            "Όμως το 2 είναι ακόμα μικρότερο από το τέρας στα αριστερά του.\n" +
+                            "Σύγκρινέ το ξανά.\n\n" +
+                            "Πήγαινε στο 3 και πάτησε E."
+                        )
                     );
                     break;
 
@@ -378,16 +489,26 @@ namespace AlgoDungeon.Sorting
                     tutorialCompleted = true;
 
                     SetInstruction(
-                        "Excellent!\n\n" +
-                        "You sorted the monsters using Insertion Sort:\n" +
-                        "1. Select the first unsorted monster as the key.\n" +
-                        "2. Compare the key with the monster on its left.\n" +
-                        "3. Move it left while it is smaller.\n" +
-                        "4. Repeat until the row is sorted.\n\n" +
-                        "3 mistakes in a dungeon means Game Over."
+                        T(
+                            "Excellent!\n\n" +
+                            "You sorted the monsters using Insertion Sort:\n" +
+                            "1. Select the first unsorted monster as the key.\n" +
+                            "2. Compare the key with the monster on its left.\n" +
+                            "3. Move it left while it is smaller.\n" +
+                            "4. Repeat until the row is sorted.\n\n" +
+                            "3 mistakes in a dungeon means Game Over.",
+
+                            "Εξαιρετικά!\n\n" +
+                            "Ταξινόμησες τα τέρατα με Insertion Sort:\n" +
+                            "1. Επίλεξε το πρώτο μη ταξινομημένο τέρας ως κλειδί.\n" +
+                            "2. Σύγκρινε το κλειδί με το τέρας στα αριστερά του.\n" +
+                            "3. Μετακίνησέ το αριστερά όσο είναι μικρότερο.\n" +
+                            "4. Επανάλαβε μέχρι να ταξινομηθεί η σειρά.\n\n" +
+                            "3 λάθη σε ένα dungeon σημαίνουν Game Over."
+                        )
                     );
 
-                    SetFeedback("You are ready!");
+                    SetFeedback(T("You are ready!", "Είσαι έτοιμος/η!"));
 
                     if (startButton != null)
                         startButton.gameObject.SetActive(true);
@@ -441,6 +562,16 @@ namespace AlgoDungeon.Sorting
             {
                 arrayManager.Tiles[i].SetState(TileState.Sorted);
             }
+        }
+
+        private bool IsGreek()
+        {
+            return LanguageManager.Instance != null && LanguageManager.Instance.IsGreek();
+        }
+
+        private string T(string english, string greek)
+        {
+            return IsGreek() ? greek : english;
         }
 
         public void StartDungeon()

@@ -72,19 +72,27 @@ namespace AlgoDungeon.Sorting
 
         private void SelectFirstBubblePairLeft(MonsterTile tile)
         {
-            // Initial array: 3, 1, 4, 2, 5
-            // First Bubble comparison: 3 and 1
             if (tile.Value == 3)
             {
                 firstSelected = tile;
                 tile.SetState(TileState.Selected);
 
                 SetStep(1);
-                SetFeedback("Correct! 3 is the left monster of the first pair.");
+                SetFeedback(
+                    T(
+                        "Correct! 3 is the left monster of the first pair.",
+                        "Σωστά! Το 3 είναι το αριστερό τέρας του πρώτου ζευγαριού."
+                    )
+                );
             }
             else
             {
-                SetFeedback("Not yet. First select 3, the left monster of the first pair.");
+                SetFeedback(
+                    T(
+                        "Not yet. First select 3, the left monster of the first pair.",
+                        "Όχι ακόμα. Πρώτα επίλεξε το 3, το αριστερό τέρας του πρώτου ζευγαριού."
+                    )
+                );
             }
         }
 
@@ -103,19 +111,28 @@ namespace AlgoDungeon.Sorting
                 firstSelected.SetState(TileState.Comparing);
                 tile.SetState(TileState.Comparing);
 
-                SetFeedback("Correct! 3 is bigger than 1, so they swap.");
+                SetFeedback(
+                    T(
+                        "Correct! 3 is bigger than 1, so they swap.",
+                        "Σωστά! Το 3 είναι μεγαλύτερο από το 1, άρα αλλάζουν θέση."
+                    )
+                );
 
                 SwapSelectedPair(tile, nameof(AfterFirstSwap));
             }
             else
             {
-                SetFeedback("Select the adjacent monster 1. In Bubble Sort we compare neighbors.");
+                SetFeedback(
+                    T(
+                        "Select the adjacent monster 1. In Bubble Sort we compare neighbors.",
+                        "Επίλεξε το γειτονικό τέρας 1. Στο Bubble Sort συγκρίνουμε γειτονικά τέρατα."
+                    )
+                );
             }
         }
 
         private void AfterFirstSwap()
         {
-            // Array becomes: 1, 3, 4, 2, 5
             waiting = false;
             firstSelected = null;
             ResetStates();
@@ -125,18 +142,27 @@ namespace AlgoDungeon.Sorting
 
         private void SelectSecondBubblePairLeft(MonsterTile tile)
         {
-            // Next useful Bubble comparison: 4 and 2
             if (tile.Value == 4)
             {
                 firstSelected = tile;
                 tile.SetState(TileState.Selected);
 
                 SetStep(3);
-                SetFeedback("Correct! Now compare 4 with its right neighbor.");
+                SetFeedback(
+                    T(
+                        "Correct! Now compare 4 with its right neighbor.",
+                        "Σωστά! Τώρα σύγκρινε το 4 με το δεξί γειτονικό τέρας."
+                    )
+                );
             }
             else
             {
-                SetFeedback("Now select 4. It must be compared with the monster on its right.");
+                SetFeedback(
+                    T(
+                        "Now select 4. It must be compared with the monster on its right.",
+                        "Τώρα επίλεξε το 4. Πρέπει να συγκριθεί με το τέρας στα δεξιά του."
+                    )
+                );
             }
         }
 
@@ -155,19 +181,28 @@ namespace AlgoDungeon.Sorting
                 firstSelected.SetState(TileState.Comparing);
                 tile.SetState(TileState.Comparing);
 
-                SetFeedback("Correct! 4 is bigger than 2, so they swap.");
+                SetFeedback(
+                    T(
+                        "Correct! 4 is bigger than 2, so they swap.",
+                        "Σωστά! Το 4 είναι μεγαλύτερο από το 2, άρα αλλάζουν θέση."
+                    )
+                );
 
                 SwapSelectedPair(tile, nameof(AfterSecondSwap));
             }
             else
             {
-                SetFeedback("Select the adjacent monster 2. Bubble Sort compares neighboring monsters.");
+                SetFeedback(
+                    T(
+                        "Select the adjacent monster 2. Bubble Sort compares neighboring monsters.",
+                        "Επίλεξε το γειτονικό τέρας 2. Το Bubble Sort συγκρίνει γειτονικά τέρατα."
+                    )
+                );
             }
         }
 
         private void AfterSecondSwap()
         {
-            // Array becomes: 1, 3, 2, 4, 5
             waiting = false;
             firstSelected = null;
             ResetStates();
@@ -177,18 +212,27 @@ namespace AlgoDungeon.Sorting
 
         private void SelectThirdBubblePairLeft(MonsterTile tile)
         {
-            // Final useful comparison: 3 and 2
             if (tile.Value == 3)
             {
                 firstSelected = tile;
                 tile.SetState(TileState.Selected);
 
                 SetStep(5);
-                SetFeedback("Correct! Now compare 3 with its right neighbor.");
+                SetFeedback(
+                    T(
+                        "Correct! Now compare 3 with its right neighbor.",
+                        "Σωστά! Τώρα σύγκρινε το 3 με το δεξί γειτονικό τέρας."
+                    )
+                );
             }
             else
             {
-                SetFeedback("Now select 3. It must be compared with the monster on its right.");
+                SetFeedback(
+                    T(
+                        "Now select 3. It must be compared with the monster on its right.",
+                        "Τώρα επίλεξε το 3. Πρέπει να συγκριθεί με το τέρας στα δεξιά του."
+                    )
+                );
             }
         }
 
@@ -207,19 +251,28 @@ namespace AlgoDungeon.Sorting
                 firstSelected.SetState(TileState.Comparing);
                 tile.SetState(TileState.Comparing);
 
-                SetFeedback("Correct! 3 is bigger than 2, so they swap.");
+                SetFeedback(
+                    T(
+                        "Correct! 3 is bigger than 2, so they swap.",
+                        "Σωστά! Το 3 είναι μεγαλύτερο από το 2, άρα αλλάζουν θέση."
+                    )
+                );
 
                 SwapSelectedPair(tile, nameof(AfterThirdSwap));
             }
             else
             {
-                SetFeedback("Select the adjacent monster 2.");
+                SetFeedback(
+                    T(
+                        "Select the adjacent monster 2.",
+                        "Επίλεξε το γειτονικό τέρας 2."
+                    )
+                );
             }
         }
 
         private void AfterThirdSwap()
         {
-            // Array becomes: 1, 2, 3, 4, 5
             waiting = false;
             firstSelected = null;
             ResetStates();
@@ -258,72 +311,125 @@ namespace AlgoDungeon.Sorting
             {
                 case 0:
                     SetInstruction(
-                        "Controls:\n" +
-                        "Move with W A S D or the Arrow Keys.\n" +
-                        "Press E near a monster to select it.\n\n" +
-                        "Bubble Sort rule:\n" +
-                        "Compare two adjacent monsters.\n" +
-                        "If the left monster is bigger than the right one,\n" +
-                        "they swap positions.\n\n" +
-                        "Move to 3 and press E."
+                        T(
+                            "Controls:\n" +
+                            "Move with W A S D or the Arrow Keys.\n" +
+                            "Press E near a monster to select it.\n\n" +
+                            "Bubble Sort rule:\n" +
+                            "Compare two adjacent monsters.\n" +
+                            "If the left monster is bigger than the right one,\n" +
+                            "they swap positions.\n\n" +
+                            "Move to 3 and press E.",
+
+                            "Χειρισμός:\n" +
+                            "Μετακινήσου με W A S D ή με τα βελάκια.\n" +
+                            "Πάτησε E κοντά σε ένα τέρας για να το επιλέξεις.\n\n" +
+                            "Κανόνας Bubble Sort:\n" +
+                            "Σύγκρινε δύο γειτονικά τέρατα.\n" +
+                            "Αν το αριστερό τέρας είναι μεγαλύτερο από το δεξί,\n" +
+                            "τότε αλλάζουν θέση.\n\n" +
+                            "Πήγαινε στο 3 και πάτησε E."
+                        )
                     );
                     SetFeedback("");
                     break;
 
                 case 1:
                     SetInstruction(
-                        "Good!\n\n" +
-                        "In Bubble Sort, we compare neighbors.\n" +
-                        "Now select the monster directly next to 3.\n\n" +
-                        "Move to 1 and press E."
+                        T(
+                            "Good!\n\n" +
+                            "In Bubble Sort, we compare neighbors.\n" +
+                            "Now select the monster directly next to 3.\n\n" +
+                            "Move to 1 and press E.",
+
+                            "Ωραία!\n\n" +
+                            "Στο Bubble Sort συγκρίνουμε γειτονικά τέρατα.\n" +
+                            "Τώρα επίλεξε το τέρας που βρίσκεται ακριβώς δίπλα στο 3.\n\n" +
+                            "Πήγαινε στο 1 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 2:
                     SetInstruction(
-                        "Great! 3 and 1 swapped.\n\n" +
-                        "Now continue scanning the row.\n" +
-                        "The next useful comparison is 4 and 2.\n\n" +
-                        "Move to 4 and press E."
+                        T(
+                            "Great! 3 and 1 swapped.\n\n" +
+                            "Now continue scanning the row.\n" +
+                            "The next useful comparison is 4 and 2.\n\n" +
+                            "Move to 4 and press E.",
+
+                            "Τέλεια! Το 3 και το 1 άλλαξαν θέση.\n\n" +
+                            "Τώρα συνέχισε να ελέγχεις τη σειρά.\n" +
+                            "Η επόμενη χρήσιμη σύγκριση είναι το 4 με το 2.\n\n" +
+                            "Πήγαινε στο 4 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 3:
                     SetInstruction(
-                        "Good!\n\n" +
-                        "Now select the adjacent monster on the right.\n\n" +
-                        "Move to 2 and press E."
+                        T(
+                            "Good!\n\n" +
+                            "Now select the adjacent monster on the right.\n\n" +
+                            "Move to 2 and press E.",
+
+                            "Ωραία!\n\n" +
+                            "Τώρα επίλεξε το γειτονικό τέρας στα δεξιά.\n\n" +
+                            "Πήγαινε στο 2 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 4:
                     SetInstruction(
-                        "Nice! 4 moved to the right.\n\n" +
-                        "Now compare 3 with 2.\n" +
-                        "This will finish the sorted row.\n\n" +
-                        "Move to 3 and press E."
+                        T(
+                            "Nice! 4 moved to the right.\n\n" +
+                            "Now compare 3 with 2.\n" +
+                            "This will finish the sorted row.\n\n" +
+                            "Move to 3 and press E.",
+
+                            "Πολύ καλά! Το 4 μετακινήθηκε προς τα δεξιά.\n\n" +
+                            "Τώρα σύγκρινε το 3 με το 2.\n" +
+                            "Αυτό θα ολοκληρώσει την ταξινομημένη σειρά.\n\n" +
+                            "Πήγαινε στο 3 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 5:
                     SetInstruction(
-                        "Good!\n\n" +
-                        "Now select the adjacent monster 2.\n\n" +
-                        "Move to 2 and press E."
+                        T(
+                            "Good!\n\n" +
+                            "Now select the adjacent monster 2.\n\n" +
+                            "Move to 2 and press E.",
+
+                            "Ωραία!\n\n" +
+                            "Τώρα επίλεξε το γειτονικό τέρας 2.\n\n" +
+                            "Πήγαινε στο 2 και πάτησε E."
+                        )
                     );
                     break;
 
                 case 6:
                     SetInstruction(
-                        "Excellent!\n\n" +
-                        "You sorted the monsters using Bubble Sort:\n" +
-                        "1. Compare adjacent monsters.\n" +
-                        "2. If the left one is bigger, swap them.\n" +
-                        "3. Repeat until the row is sorted.\n\n" +
-                        "3 mistakes in a dungeon means Game Over."
+                        T(
+                            "Excellent!\n\n" +
+                            "You sorted the monsters using Bubble Sort:\n" +
+                            "1. Compare adjacent monsters.\n" +
+                            "2. If the left one is bigger, swap them.\n" +
+                            "3. Repeat until the row is sorted.\n\n" +
+                            "3 mistakes in a dungeon means Game Over.",
+
+                            "Εξαιρετικά!\n\n" +
+                            "Ταξινόμησες τα τέρατα με Bubble Sort:\n" +
+                            "1. Σύγκρινε γειτονικά τέρατα.\n" +
+                            "2. Αν το αριστερό είναι μεγαλύτερο, αντάλλαξέ τα.\n" +
+                            "3. Επανάλαβε μέχρι να ταξινομηθεί η σειρά.\n\n" +
+                            "3 λάθη σε ένα dungeon σημαίνουν Game Over."
+                        )
                     );
 
-                    SetFeedback("You are ready!");
+                    SetFeedback(T("You are ready!", "Είσαι έτοιμος/η!"));
 
                     if (startButton != null)
                         startButton.gameObject.SetActive(true);
@@ -352,6 +458,16 @@ namespace AlgoDungeon.Sorting
                 if (tile.GetState() != TileState.Sorted)
                     tile.SetState(TileState.Idle);
             }
+        }
+
+        private bool IsGreek()
+        {
+            return LanguageManager.Instance != null && LanguageManager.Instance.IsGreek();
+        }
+
+        private string T(string english, string greek)
+        {
+            return IsGreek() ? greek : english;
         }
 
         public void StartDungeon()
