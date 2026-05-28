@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: bcc66b6ca4f19974787818e0a77255d8
+  - enabled: 1
+    path: Assets/_Project/Scenes/AlgorithmSelect.unity
+    guid: 28d88b9c77f47ca4f98c5dd7039b2755
+  - enabled: 1
+    path: Assets/_Project/Scenes/SortOrderSelect.unity
+    guid: e07f9f3712b821b418332b329cebf8ef
+  - enabled: 1
+    path: Assets/_Project/Scenes/SelectionLevelSelect.unity
+    guid: 7412f52b91c1f8a4387ff7f4ac7225b9
+  - enabled: 1
+    path: Assets/_Project/Scenes/SelectionTutorial.unity
+    guid: a10cffbdb61bc9c44b7e526121982b25
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Level_01.unity
+    guid: eb5dca15dc8e62241ab400be7553828e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Level_02.unity
+    guid: c291d8bb972a1c740891f05213cf7ea9
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Level_03.unity
+    guid: c9846e0e69bfecf4289189cc79b13985
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Level_04.unity
+    guid: 89ab190d9b36e3249814a6fe30f92c8d
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Level_01.unity
+    guid: 405fba0c8792cff4e8922818c682d9b2
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Level_01.unity
+    guid: ad6d07e107632894e85c8e75444dfe1e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Level_02.unity
+    guid: 2d351791370d614459bcd4e142efb2b7
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Level_03.unity
+    guid: 35d4b957af7370041ae9aa178afc72b2
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Level_04.unity
+    guid: 849a7be440556a343a8849e8188f700d
+  - enabled: 1
+    path: Assets/_Project/Scenes/InsertionLevelSelect.unity
+    guid: 688a213c724aca248ba7a32a6ad6d7b0
+  - enabled: 1
+    path: Assets/_Project/Scenes/BubbleLevelSelect.unity
+    guid: 209fabeb2b6930d46b195b29e799a089
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Tutorial.unity
+    guid: 003fd6bb04d42614fa5622929a192de0
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Level_02.unity
+    guid: a552b16d4289af948a40ad4a58d3565f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Level_03.unity
+    guid: 96f7d4972ac956e4196cb92b5d152dbc
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Level_04.unity
+    guid: fe08401bcdbb9a248829039da4774732
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Tutorial.unity
+    guid: 720f9a87258ce3644a417c8d8df838af
+  - enabled: 1
+    path: Assets/_Project/Scenes/BubbleDescendingLevelSelect.unity
+    guid: dd615e9096f42a74e9eea38eeff16c04
+  - enabled: 1
+    path: Assets/_Project/Scenes/InsertionDescendingLevelSelect.unity
+    guid: 5a2918fb184ce844fa250565da4aa8d1
+  - enabled: 1
+    path: Assets/_Project/Scenes/SelectionDescendingLevelSelect.unity
+    guid: 633f07e5e4ca91640a806944eca32147
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Desc_Tutorial.unity
+    guid: 151d7c48b91f292498fb281669cb0a4a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Desc_Tutorial.unity
+    guid: fabfa71d0fdb03d44bd779f6f0b68e34
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Desc_Level_01.unity
+    guid: 31fe1584158747f46aab3943df766669
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Desc_Level_02.unity
+    guid: 6ea571c0b33b7754996d8ef1b5c5869a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Desc_Level_03.unity
+    guid: ace84320cc20afe4e8d25d5b092c05bd
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Desc_Level_04.unity
+    guid: d88e03d1d47b76d488a3fbe265fe9753
+  - enabled: 1
+    path: Assets/_Project/Scenes/Bubble_Desc_Tutorial.unity
+    guid: a7bbe5e553713f34da38b30a65adfe4f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Desc_Level_01.unity
+    guid: b187003b067ab214db34b68757926124
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Desc_Level_02.unity
+    guid: 13a3d3fb2b3470041951047e12fabb88
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Desc_Level_03.unity
+    guid: c4bd5dd164ed57e429451c69296f6c58
+  - enabled: 1
+    path: Assets/_Project/Scenes/Selection_Desc_Level_04.unity
+    guid: 3325669eb92d7bf439a9ec9f293b5759
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Desc_Level_01.unity
+    guid: 93e7625a72da1c643a86eed32fa839ab
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Desc_Level_02.unity
+    guid: cb86e095ac05df74e9d102e53658ec8e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Desc_Level_03.unity
+    guid: 6cc521eaf3dc23c409c8f0c4aa49d51c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Insertion_Desc_Level_04.unity
+    guid: a36cd1e3f5472c7489d19d63e1418b65
+  m_configObjects:
+    com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
